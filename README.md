@@ -5,7 +5,7 @@ All six Big apps in one place, with a look at each one from Home. It holds [Big 
 ## Features
 
 - Home shows a card for each app with what matters today:
-  - **Big Minty:** what's left in the paycheck you're in, what's still to pay, and your next payday
+  - **Big Minty:** what's left in the paycheck you're in, what's still to pay, what's left in your tag budgets, and your next payday
   - **Big Saucy:** meals planned for today, and kitchen items to use up soon
   - **Big Skinny:** calories left (or over) today against your daily target
   - **Big Tidy:** the reminders showing now
