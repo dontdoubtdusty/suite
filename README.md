@@ -6,7 +6,7 @@ All six Big apps in one place, with a look at each one from Home. It holds [Big 
 
 - Home shows a card for each app with what matters today:
   - **Big Minty:** the extra money in the paycheck you're in, what's still to pay, what's left in your tag budgets, and your next payday
-  - **Big Saucy:** meals planned for today, and kitchen items to use up soon
+  - **Big Saucy:** recipes on Up next, and kitchen items to use up soon
   - **Big Skinny:** calories left (or over) today against your daily target
   - **Big Tidy:** the reminders showing now
   - **Big Shiny:** tasks due at the property you're on, the supplies running low by name, and tours and move-ins today. Once you've clocked out it just says "Done for the day" or "Day off", still listing any low supplies

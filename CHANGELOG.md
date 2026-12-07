@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.0 (2026-12-07)
+- The Big Saucy card shows your Up next recipes, which replace its meal calendar.
+
 ## 0.16.0 (2026-12-07)
 - Bigger buttons that are easier to tap, slightly larger small text, and everything fits on narrow phones.
 - Settings shows whether your phone is keeping the app’s saved data, and lists recent problems.
