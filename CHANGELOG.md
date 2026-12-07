@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.1 (2026-12-07)
+- The Big Saucy card only says Use it up for things you gave a use-by date.
+
 ## 0.17.0 (2026-12-07)
 - The Big Saucy card shows your Up next recipes, which replace its meal calendar.
 
