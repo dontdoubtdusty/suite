@@ -21,6 +21,7 @@ All six Big apps in one place, with a look at each one from Home. It holds [Big 
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
 - Backups of the suite's own settings you can share, download and import
 - Optional sync across devices with an email sign-in, which also lets Home show what each app last synced
+- Keeps Big Tidy and Big Healthy notifications working on this device: each time the suite opens (at most once an hour) it renews them, tells you when it fixed ones that had stopped, and shows a notice on Home with the fix when it can't
 
 ## Using it
 
@@ -41,6 +42,7 @@ Once it's installed, it opens full screen with its own icon. The suite itself op
 | `index.html` | The whole app |
 | `sync.js` | Optional sync across devices (shared by all the Big apps) |
 | `feedback.js` | Haptic ticks and button press feedback (shared by all the Big apps) |
+| `push.js` | Keeps Big Tidy and Big Healthy notifications working (shared with those two apps) |
 | `manifest.webmanifest` | The app's name, colors and icons, used when it's installed |
 | `sw.js` | Saves a copy of the app so it opens offline |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | The app icon at each size browsers and phones ask for |
