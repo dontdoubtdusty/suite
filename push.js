@@ -36,6 +36,9 @@
   const draw = () => { try { o.render() } catch (e) {} };
   // This device's id for one app's push address (one per app, kept in this site's storage)
   const devId = app => { const k = 'push:dev:' + app; let d = ls.get(k); if (!d) { d = Math.random().toString(36).slice(2, 12); ls.set(k, d) } return d };
+  // Gives up on a step that has not finished after ms (a Firebase or network call can hang with no error), so the
+  // button or the Suite check is not stuck waiting forever
+  const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({ code: 'timeout' }), ms))]);
   const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone } catch (e) { return 'UTC' } };
 
   // Why this device can't do it, or '' when it can
@@ -69,7 +72,8 @@
   // Gets this device's push address for one app and saves it where the server looks (users/{uid}/devices/{id}).
   // The server deletes an address Google says is dead. If ours is gone from the server and the browser still hands out
   // the same one, that address is dead: start over with a new one. Saves only when something changed.
-  async function refresh(app, reg) {
+  const refresh = (app, reg) => within(refreshNow(app, reg), 20e3);
+  async function refreshNow(app, reg) {
     const id = devId(app), tk = 'push:tok:' + app;
     let t = await token(app, reg);
     const doc = await CloudSync.mine.get('devices/' + id);
@@ -113,8 +117,8 @@
         const reg = await regOf(x.id);
         if (!reg) continue;   // the app never ran on this device; it sets itself up when opened
         await refresh(x.id, reg);
-        const s = await CloudSync.mine.get('notify/' + x.id);
-        if (s && s.missed) { x.missed = s.missed; delete s.missed; delete s.at; await CloudSync.mine.put('notify/' + x.id, s) }
+        const s = await within(CloudSync.mine.get('notify/' + x.id), 20e3);
+        if (s && s.missed) { x.missed = s.missed; delete s.missed; delete s.at; await within(CloudSync.mine.put('notify/' + x.id, s), 20e3) }
       } catch (e) { console.warn('push keep-alive failed', x.id, e); x.state = 'fail' }
     }
     kaBusy = false;

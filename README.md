@@ -43,6 +43,7 @@ Once it's installed, it opens full screen with its own icon. The suite itself op
 | `sync.js` | Optional sync across devices (shared by all the Big apps) |
 | `feedback.js` | Haptic ticks and button press feedback (shared by all the Big apps) |
 | `push.js` | Keeps Big Tidy and Big Healthy notifications working (shared with those two apps) |
+| `guard.js` | Asks the browser to keep the saved data, and keeps a short log of problems shown in Settings (shared by the Big apps) |
 | `manifest.webmanifest` | The app's name, colors and icons, used when it's installed |
 | `sw.js` | Saves a copy of the app so it opens offline |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | The app icon at each size browsers and phones ask for |

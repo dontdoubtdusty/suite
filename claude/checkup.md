@@ -25,8 +25,6 @@ Speed measured on the PC in headless Edge with the app's seed data, not a phone 
 ## Open list
 1. Copied app rules: `dietTarget` matched Big Skinny's `target` on Nov 29 (not rechecked); `shinyProg` matches Big Shiny (`node suite/claude/check-shiny-copy.js` PASS 2026-12-07). Recheck when an app changes how it counts.
 2. `checkUpdates` fetches each app's index.html with no timeout (offline is checked first; a hung fetch only delays the update notice).
-3. Notification keep-alive (push.js `runKeepAlive`) has no timeout on its Firebase calls: one that hangs leaves it busy, so it stops checking until the Suite is reopened. Fix: give each app's refresh a 20 s limit and mark it 'fail'. Low; behaviour change, so listed.
-4. app-check findings already waiting on the owner (session-log reminder, Nov 29): storage persist, error log, 320 px overflow, small touch targets.
 
 ## Log
 | Date | Version | Parts | Fixed | Worst finding |

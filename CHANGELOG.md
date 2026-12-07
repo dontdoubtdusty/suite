@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 (2026-12-07)
+- Bigger buttons that are easier to tap, slightly larger small text, and everything fits on narrow phones.
+- Settings shows whether your phone is keeping the app’s saved data, and lists recent problems.
+- If refreshing Big Tidy or Big Healthy notifications gets stuck, the Suite says so and tries again next time.
+
 ## 0.15.1 (2026-12-07)
 - Behind-the-scenes fixes.
 
