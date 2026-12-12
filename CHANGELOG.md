@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.17.2 (2026-12-12)
+- If the suite’s saved settings are ever damaged, it still opens (keeping a copy of the damaged settings) instead of showing a blank screen.
+
 ## 0.17.1 (2026-12-07)
 - The Big Saucy card only says Use it up for things you gave a use-by date.
 
