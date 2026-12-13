@@ -1,11 +1,12 @@
 // Check: a save that parses but has the wrong shape (missing parts at the current version, a number, a string, a list)
 // must not leave the app blank. Opens each app in headless Edge with such a save and passes when the app starts
 // without a script error. Also says whether the bad save was kept under <key>-unreadable (Big Tidy repairs instead).
-// Usage: node suite/claude/check-bad-shape.js [app ...]   (default: suite habits reminders)
+// Each app's own fresh save, reopened, must load without being set aside.
+// Usage: node suite/claude/check-bad-shape.js [app ...]   (default: every Big app)
 "use strict";
 const http = require("http"), fs = require("fs"), path = require("path"), cp = require("child_process"), os = require("os");
 const ROOT = path.resolve(__dirname, "../..");
-const apps = process.argv.slice(2).length ? process.argv.slice(2) : ["suite", "habits", "reminders"];
+const apps = process.argv.slice(2).length ? process.argv.slice(2) : ["budget", "cooking", "diet", "reminders", "cleaning", "habits", "suite"];
 const SHAPES = ['{"v":1}', '{"v":2}', '{"v":1,"set":{"theme":"dark"}}', "5", '"text"', "[]"];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -52,6 +53,21 @@ const edge = cp.spawn(EDGE, ["--headless=new", "--remote-debugging-port=9343", "
       if (!ok) bad++;
       console.log(`${ok ? "PASS" : "FAIL"}  ${app} ${shape.padEnd(32)} ${errors.length ? "error: " + errors[0].slice(0, 90) : ""}${kept === shape ? "(kept aside)" : ""}`);
     }
+    // A good save must load as it is: the app's own fresh save, reopened, must not be set aside as the wrong shape
+    runs++;
+    await s("Page.navigate", { url: "http://localhost:8794/__blank" }); await sleep(400);
+    await s("Storage.clearDataForOrigin", { origin: "http://localhost:8794", storageTypes: "all" });
+    errors.length = 0;
+    await s("Page.navigate", { url: `http://localhost:8794/${app}/` }); await sleep(2000);
+    await s("Page.navigate", { url: "http://localhost:8794/__blank" }); await sleep(400);
+    const good = await ev(`localStorage.getItem(${JSON.stringify(key)})`);
+    await s("Page.navigate", { url: `http://localhost:8794/${app}/` }); await sleep(2000);
+    const setAside = await ev(`localStorage.getItem(${JSON.stringify(key + "-unreadable")})`);
+    // An app that saves nothing until it is used (Big Tidy) has no fresh save to test
+    if (!good && !errors.length) { runs--; console.log(`SKIP  ${app} ${"its own fresh save".padEnd(32)} saves nothing until used`); continue; }
+    const gok = !!good && !setAside && !errors.length;
+    if (!gok) bad++;
+    console.log(`${gok ? "PASS" : "FAIL"}  ${app} ${"its own fresh save".padEnd(32)} ${!good ? "nothing was saved" : setAside ? "a good save was set aside" : errors.length ? "error: " + errors[0].slice(0, 90) : ""}`);
   }
   console.log(bad ? `VERDICT: FAIL (${bad} of ${runs})` : `VERDICT: PASS (${runs} of ${runs})`);
   ws.close(); edge.kill(); server.close(); process.exit(bad ? 1 : 0);
