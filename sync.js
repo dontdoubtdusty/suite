@@ -7,7 +7,10 @@
 // - localStorage is still the working copy, so the app works offline exactly as before.
 // - After each save the app calls CloudSync.saved(text); a moment later the new copy is uploaded.
 // - Newest save wins: every copy carries the time it was last changed ("at"). When two copies differ, the newer one
-//   replaces the older one, on this device or in the cloud.
+//   replaces the older one, on this device or in the cloud. A new save is always stamped later than the last copy this
+//   device saw, so a phone whose clock runs slow still wins with its newer edit.
+// - Nothing is thrown away silently: when a newer copy replaces changes this device had not uploaded yet, or this device
+//   uploads over a copy it never saw, the losing copy is kept on this device as a spare (Settings: Restore it).
 // - The first time an account meets data on a new device, you're asked which copy to keep; the other is kept on this
 //   device so it can be restored from Settings.
 // - If another device runs a newer version of the app (with data this one can't read), this device stops syncing until
@@ -27,7 +30,7 @@
   const ON = 'cloudsync:on';   // shared by all three apps (same site), so signing in on one wakes sync in the others
 
   let o = null;          // options from the app (see init)
-  let M = {};            // what this device knows: {uid, at, hash, dirty} — saved in localStorage under <key>:cloud
+  let M = {};            // what this device knows: {uid, at, hash, dirty, base} (base: the cloud copy's at it last matched) — saved in localStorage under <key>:cloud
   let fb = null;         // Promise of the loaded Firebase modules
   let F = null, auth = null, db = null, ref = null;
   let user = null, known = false;   // known: Firebase has told us whether someone is signed in
@@ -107,16 +110,22 @@
     }
     if (r && r.at > (M.at || 0)) return applyRemote(r);   // newest save wins
     if (!r || M.dirty || r.at < M.at) return push();
+    if (M.base !== r.at) { M.base = r.at; saveM() }
     status = 'ok'; draw();
   }
 
   async function applyRemote(r) {
     let obj;
     try { obj = JSON.parse(await unpack(r)) } catch (e) { status = 'error'; err = 'The copy in the cloud couldn’t be read.'; draw(); return }
+    // Changes made here that never reached the cloud are about to be replaced: keep them as a spare
+    if (M.dirty && M.uid === user.uid) {
+      const mine = ls.get(o.key);
+      if (mine != null) { stash('this device', mine); msg = `A newer copy from ${r.dev || 'another device'} replaced changes made here. They are kept below.` }
+    }
     applying = true;
     try { o.apply(obj) } catch (e) { applying = false; status = 'error'; err = 'The copy in the cloud couldn’t be loaded.'; draw(); return }
     applying = false;
-    M = { uid: user.uid, at: r.at, hash: hash(ls.get(o.key) || ''), dirty: false }; saveM();
+    M = { uid: user.uid, at: r.at, hash: hash(ls.get(o.key) || ''), dirty: false, base: r.at }; saveM();
     status = 'ok'; draw();
   }
 
@@ -128,17 +137,26 @@
     if (!navigator.onLine) { status = 'offline'; draw(); return }
     const txt = ls.get(o.key); if (txt == null) { status = 'ok'; draw(); return }   // nothing saved yet; the first save uploads
     pushing = true; status = 'syncing'; draw();
-    const at = M.at || Date.now(), v = o.version();
+    const at = M.at || Date.now(), v = o.version(), base = M.base;
+    let over = null;   // a cloud copy this device never saw, about to be replaced
     try {
       const data = await pack(txt);
       const res = await F.runTransaction(db, async t => {
         const s = await t.get(ref), r = s.exists() ? s.data() : null;
+        over = null;
         if (r && r.v > v) return 'newer';
         if (r && r.at > at) return r;
+        if (r && base && r.at !== base && r.at !== at) over = r;
         t.set(ref, { ...data, at, v, dev: device(), ts: F.serverTimestamp() });
         return 'ok';
       });
-      if (res == 'ok') { if (M.at === at) M.dirty = false; M.uid = user.uid; saveM(); status = 'ok' }
+      if (res == 'ok') {
+        if (over) {
+          const from = over.dev || 'another device';
+          try { stash(from, await unpack(over)); msg = `Changes saved on ${from} were replaced by this device’s newer copy. They are kept below.` } catch (e) {}
+        }
+        if (M.at === at) M.dirty = false; M.uid = user.uid; M.base = at; saveM(); status = 'ok';
+      }
       else if (res == 'newer') status = 'newer';
       else await applyRemote(res);
     } catch (e) { fail(e) }
@@ -155,7 +173,7 @@
     draw();
   }
 
-  // The copy that lost at first sign-in, kept so it can be put back
+  // The copy that lost (at first sign-in or to a newer save), kept so it can be put back
   function stash(from, txt) { if (txt) ls.set(stashKey(), JSON.stringify({ from, when: Date.now(), txt })) }
   function getStash() { try { return JSON.parse(ls.get(stashKey())) } catch (e) { return null } }
 
@@ -173,7 +191,9 @@
     if (a == 'now') { if (user && ref) { status = 'syncing'; draw(); try { onRemote(await F.getDocFromServer(ref)).catch(fail) } catch (e) { fail(e) } } return }
     if (a == 'restore') {
       const s = getStash(); if (!s || !confirm(`Replace what’s on this device now with the copy from ${s.from} (${when(s.when)})?`)) return;
-      try { o.apply(JSON.parse(s.txt)); ls.del(stashKey()); draw() } catch (e) { alert('That copy couldn’t be loaded.') }
+      // The copy being replaced becomes the new spare, so a restore can be undone
+      const now = ls.get(o.key);
+      try { o.apply(JSON.parse(s.txt)); if (now) stash('before you restored', now); else ls.del(stashKey()); msg = ''; draw() } catch (e) { alert('That copy couldn’t be loaded.') }
       return;
     }
     if (a == 'drop') { if (confirm('Delete the spare copy? This can’t be undone.')) { ls.del(stashKey()); draw() } return }
@@ -235,14 +255,14 @@
     saved(txt) {
       if (!o || applying || typeof txt != 'string') return;
       const h = hash(txt); if (h === M.hash) return;
-      M.hash = h; M.at = Date.now(); M.dirty = true; saveM();
+      M.hash = h; M.at = Math.max(Date.now(), (M.at || 0) + 1); M.dirty = true; saveM();
       if (user) { clearTimeout(timer); timer = setTimeout(push, 1500) }
     },
     // The Settings card (empty until the Firebase config above is filled in)
     view() {
       if (!o || !CONFIG.apiKey) return '';
       const b1 = esc(o.btn || ''), b2 = esc(o.btn2 || o.btn || ''), s = getStash();
-      const spare = s ? `<p class="mu">A spare copy from ${esc(s.from)} was kept when you first signed in (${esc(when(s.when))}).</p><div class="cs-row"><button type="button" class="${b2}" data-cs="restore">Restore it</button><button type="button" class="cs-link" data-cs="drop">Delete it</button></div>` : '';
+      const spare = s ? `<p class="mu">A spare copy from ${esc(s.from)} was kept (${esc(when(s.when))}).</p><div class="cs-row"><button type="button" class="${b2}" data-cs="restore">Restore it</button><button type="button" class="cs-link" data-cs="drop">Delete it</button></div>` : '';
       const note = msg ? `<p class="mu cs-msg">${esc(msg)}</p>` : '';
       let body;
       if (user) body = `<p class="mu" style="margin:0">Signed in as <b>${esc(user.email || '')}</b></p><p class="mu cs-msg" role="status">${esc(statusText())}</p>${note}

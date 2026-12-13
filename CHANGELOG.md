@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.0 (2026-12-13)
+- When two devices change your data before they sync, the newer change still wins, but the other one is no longer lost: it is kept on the device as a spare copy you can put back from Settings (Restore it). Restoring keeps what it replaced, so it can be undone.
+- A phone whose clock runs slow no longer loses its newest changes to another device.
+
 ## 0.17.2 (2026-12-12)
 - If the suite’s saved settings are ever damaged, it still opens (keeping a copy of the damaged settings) instead of showing a blank screen.
 
