@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.0 (2026-12-15)
+- To move a row on a phone, press and hold its dots for a moment before dragging. Scrolling past the dots no longer moves things by accident.
+
 ## 0.18.0 (2026-12-13)
 - When two devices change your data before they sync, the newer change still wins, but the other one is no longer lost: it is kept on the device as a spare copy you can put back from Settings (Restore it). Restoring keeps what it replaced, so it can be undone.
 - A phone whose clock runs slow no longer loses its newest changes to another device.
