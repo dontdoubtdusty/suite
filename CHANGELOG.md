@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.20.0 (2026-12-19)
+- Big Boxy Cleanup joins the suite: its card shows today's five-minute piece, how many pieces are done, doubt boxes due to be donated and the Saturday out run. It counts as done for today once today's piece is done.
+
 ## 0.19.0 (2026-12-15)
 - To move a row on a phone, press and hold its dots for a moment before dragging. Scrolling past the dots no longer moves things by accident.
 
@@ -28,5 +31,26 @@
 - Opening the suite keeps Big Tidy and Big Healthy notifications working, and tells you when it fixed ones that had stopped.
 - A notice on Home says when those notifications have stopped and how to turn them back on.
 
+## 0.14.3 (2026-11-29)
+- Big Shiny's card follows the usual days you kept.
+
+## 0.14.2 (2026-11-29)
+- Small fixes from a health check.
+
+## 0.14.1 (2026-11-20)
+- Big Minty's card headline says how much is extra, not how much is left.
+
+## 0.14.0 (2026-11-18)
+- Big Minty's card shows how much budget is left.
+
+## 0.13.0 (2026-11-12)
+- Each Home card has a Done for today button.
+
+## 0.12.1 (2026-11-12)
+- Big Shiny's card counts as-needed tasks you flagged.
+
 ## Earlier versions
-- All six Big apps in one place, with a card for each on Home.
+- All six Big apps in one place, with a card for each on Home. Hold a card and drag it to rearrange.
+- Big Shiny's card shows clock-out, days off, low supplies, and tours and move-ins counted separately. Big Skinny's card uses your birth month and the day's activity level.
+- The version number shows in the header, and a notice appears when an app has a new version.
+- A new white icon with each app's brand color, a plain notification badge on Android, and iPhone no longer zooms in when you tap a text box.

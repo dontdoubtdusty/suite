@@ -1,7 +1,7 @@
 {
   "name": "Big Juicy Suite",
   "short_name": "Big Juicy",
-  "description": "All six Big apps in one place, with a look at each one from Home.",
+  "description": "All the Big apps in one place, with a look at each one from Home.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
