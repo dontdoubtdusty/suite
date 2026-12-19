@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.21.0 (2026-12-19)
+- The Big Healthy card lists your habits, each tagged Done or Not yet with how many of the last 7 days you did it.
+
 ## 0.20.0 (2026-12-19)
 - Big Boxy Cleanup joins the suite: its card shows today's five-minute piece, how many pieces are done, doubt boxes due to be donated and the Saturday out run. It counts as done for today once today's piece is done.
 
