@@ -1,6 +1,6 @@
 // Check: a save that parses but has the wrong shape (missing parts at the current version, a number, a string, a list)
 // must not leave the app blank. Opens each app in headless Edge with such a save and passes when the app starts
-// without a script error. Also says whether the bad save was kept under <key>-unreadable (Big Tidy repairs instead).
+// without a script error. Also says whether the bad save was kept under <key>-unreadable (Big Nudgy repairs instead).
 // Each app's own fresh save, reopened, must load without being set aside.
 // Usage: node suite/claude/check-bad-shape.js [app ...]   (default: every Big app)
 "use strict";
@@ -63,7 +63,7 @@ const edge = cp.spawn(EDGE, ["--headless=new", "--remote-debugging-port=9343", "
     const good = await ev(`localStorage.getItem(${JSON.stringify(key)})`);
     await s("Page.navigate", { url: `http://localhost:8794/${app}/` }); await sleep(2000);
     const setAside = await ev(`localStorage.getItem(${JSON.stringify(key + "-unreadable")})`);
-    // An app that saves nothing until it is used (Big Tidy) has no fresh save to test
+    // An app that saves nothing until it is used (Big Nudgy) has no fresh save to test
     if (!good && !errors.length) { runs--; console.log(`SKIP  ${app} ${"its own fresh save".padEnd(32)} saves nothing until used`); continue; }
     const gok = !!good && !setAside && !errors.length;
     if (!gok) bad++;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0 (2026-12-20)
+- Big Shiny Rounds leaves the suite: its card and its place on Home and Apps are gone. The app itself is unchanged and still syncs; open it on its own.
+- Big Tidy Reminders is now Big Nudgy Reminders, and Big Boxy Cleanup is now Big Tidy Home.
+
 ## 0.21.0 (2026-12-19)
 - The Big Healthy card lists your habits, each tagged Done or Not yet with how many of the last 7 days you did it.
 

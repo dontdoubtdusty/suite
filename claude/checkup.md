@@ -23,7 +23,7 @@ Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js suite` (
 Speed measured on the PC in headless Edge with the app's seed data, not a phone and not real data.
 
 ## Open list
-1. Copied app rules: `dietTarget` matched Big Skinny's `target` on Nov 29 (not rechecked); `shinyProg` matches Big Shiny (`node suite/claude/check-shiny-copy.js` PASS 2026-12-07). Recheck when an app changes how it counts.
+1. Copied app rules: `dietTarget` matched Big Skinny's `target` on Nov 29 (not rechecked); `shinyProg` and its check were removed in 0.22.0 when Big Shiny left the Suite. Recheck when an app changes how it counts.
 2. `checkUpdates` fetches each app's index.html with no timeout (offline is checked first; a hung fetch only delays the update notice).
 
 ## Log

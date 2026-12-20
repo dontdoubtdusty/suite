@@ -1,6 +1,6 @@
 # Big Juicy Suite
 
-All the Big apps in one place, with a look at each one from Home. It holds [Big Minty Finances](https://github.com/dontdoubtdusty/budget), [Big Saucy Recipes](https://github.com/dontdoubtdusty/cooking), [Big Skinny Health](https://github.com/dontdoubtdusty/diet), [Big Tidy Reminders](https://github.com/dontdoubtdusty/reminders), [Big Shiny Rounds](https://github.com/dontdoubtdusty/cleaning) [Big Healthy Habits](https://github.com/dontdoubtdusty/habits) and, while the back room cleanup lasts, [Big Boxy Cleanup](https://github.com/dontdoubtdusty/backroom-cleanup). It's one file (`index.html`) with no build step and no server.
+The Big apps in one place, with a look at each one from Home. It holds [Big Minty Finances](https://github.com/dontdoubtdusty/budget), [Big Saucy Recipes](https://github.com/dontdoubtdusty/cooking), [Big Skinny Health](https://github.com/dontdoubtdusty/diet), [Big Nudgy Reminders](https://github.com/dontdoubtdusty/reminders), [Big Healthy Habits](https://github.com/dontdoubtdusty/habits) and [Big Tidy Home](https://github.com/dontdoubtdusty/backroom-cleanup). [Big Shiny Rounds](https://github.com/dontdoubtdusty/cleaning) is a Big app too, but it stays out of the suite. It's one file (`index.html`) with no build step and no server.
 
 ## Features
 
@@ -8,11 +8,11 @@ All the Big apps in one place, with a look at each one from Home. It holds [Big 
   - **Big Minty:** the extra money in the paycheck you're in, what's still to pay, what's left in your tag budgets, and your next payday
   - **Big Saucy:** recipes on Up next, and kitchen items to use up soon
   - **Big Skinny:** calories left (or over) today against your daily target
-  - **Big Tidy:** the reminders showing now
-  - **Big Shiny:** tasks due at the property you're on, the supplies running low by name, and tours and move-ins today. Once you've clocked out it just says "Done for the day" or "Day off", still listing any low supplies
-  - **Big Healthy:** medication doses taken today, what's next, and water
-- **Done for today** at the foot of each card folds it down to a green check, so Home can reach "All done for today". Big Shiny counts as done once you clock out or take the day off, and Big Tidy once no reminder is showing (ones coming back on a later day don't count). Marks you make yourself have Undo and reset the next day.
-- A dot marks apps that need a look today (reminders waiting, cleaning or a dose due, food to use up, a paycheck over budget), and the banner on Home counts them
+  - **Big Nudgy:** the reminders showing now
+  - **Big Healthy:** medication doses taken today, what's next, your habits, and water
+  - **Big Tidy Home:** today's five-minute piece, how many pieces are done, doubt boxes due to be donated and the Saturday out run
+- **Done for today** at the foot of each card folds it down to a green check, so Home can reach "All done for today". Big Nudgy counts as done once no reminder is showing (ones coming back on a later day don't count), and Big Tidy Home once today's piece is done. Marks you make yourself have Undo and reset the next day.
+- A dot marks apps that need a look today (reminders waiting, a piece or a dose due, food to use up, a paycheck over budget), and the banner on Home counts them
 - Each time the suite loads, it checks every app's version number and shows a notice at the top of Home and Apps when one has changed since you last dismissed it. The first load only records the current versions.
 - Tap a card, or an app on the Apps tab, to open that app full screen inside the suite. **Suite** at the top (or your phone's Back button) takes you back, and the cards update with anything you changed.
 - Open any app on its own from the Apps tab, for example to install it to your home screen by itself
@@ -21,7 +21,7 @@ All the Big apps in one place, with a look at each one from Home. It holds [Big 
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
 - Backups of the suite's own settings you can share, download and import
 - Optional sync across devices with an email sign-in, which also lets Home show what each app last synced
-- Keeps Big Tidy and Big Healthy notifications working on this device: each time the suite opens (at most once an hour) it renews them, tells you when it fixed ones that had stopped, and shows a notice on Home with the fix when it can't
+- Keeps Big Nudgy and Big Healthy notifications working on this device: each time the suite opens (at most once an hour) it renews them, tells you when it fixed ones that had stopped, and shows a notice on Home with the fix when it can't
 
 ## Using it
 
@@ -42,7 +42,7 @@ Once it's installed, it opens full screen with its own icon. The suite itself op
 | `index.html` | The whole app |
 | `sync.js` | Optional sync across devices (shared by all the Big apps) |
 | `feedback.js` | Haptic ticks and button press feedback (shared by all the Big apps) |
-| `push.js` | Keeps Big Tidy and Big Healthy notifications working (shared with those two apps) |
+| `push.js` | Keeps Big Nudgy and Big Healthy notifications working (shared with those two apps) |
 | `guard.js` | Asks the browser to keep the saved data, and keeps a short log of problems shown in Settings (shared by the Big apps) |
 | `manifest.webmanifest` | The app's name, colors and icons, used when it's installed |
 | `sw.js` | Saves a copy of the app so it opens offline |

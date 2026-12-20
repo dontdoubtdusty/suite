@@ -1,5 +1,5 @@
 // Push notifications: lets a Big app alert you when it is closed.
-// The same file is used by Big Healthy, Big Tidy and Big Juicy Suite. Master copy: claude/kit/mobile/shared/push.js in
+// The same file is used by Big Healthy, Big Nudgy and Big Juicy Suite. Master copy: claude/kit/mobile/shared/push.js in
 // the GitHub root; change it there, then copy it to all three.
 //
 // How it works
