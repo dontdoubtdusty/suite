@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 (2026-12-20)
+- New look: the Big apps are a rainbow now, one color each (Saucy red, Skinny orange, Nudgy yellow, Minty green, Healthy blue, Tidy Home violet). The suite is stainless steel and wears all six: a six-color wheel, a rainbow wordmark and a rainbow icon on the tab you are on.
+- New installs list the apps in rainbow order. Settings > Home has a **Rainbow order** button to sort yours the same way (with Undo).
+- Try the **Today ring**: under Settings > Home > Layout, it swaps the cards for the wheel, which fills in a wedge for each app done today, with a short row per app below. Cards stay the default.
+- Done checks are graphite, the same "done" color in every Big app.
+
 ## 0.22.0 (2026-12-20)
 - Big Shiny Rounds leaves the suite: its card and its place on Home and Apps are gone. The app itself is unchanged and still syncs; open it on its own.
 - Big Tidy Reminders is now Big Nudgy Reminders, and Big Boxy Cleanup is now Big Tidy Home.

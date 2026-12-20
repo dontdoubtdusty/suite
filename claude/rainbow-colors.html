@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big apps: rainbow colors (idea)</title>
+<style>
+body{font:15px/1.4 system-ui,sans-serif;margin:24px;background:#fbf8f4;color:#2a2420}
+h1{font-size:22px;margin:0 0 4px}p{margin:0 0 18px;color:#6b5f57}
+h2{font-size:16px;margin:26px 0 10px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.app{width:150px;text-align:center}
+.app b{display:block;margin-top:6px}.app small{color:#6b5f57}
+.wm{font-weight:800;font-size:17px;-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+.dark{background:#1b1714;color:#eee;padding:16px;border-radius:14px;margin-top:10px}
+.dark small{color:#b5a99f}
+</style>
+</head>
+<body>
+<h1>Big apps: rainbow colors</h1>
+<p>Idea from 2026-12-20. Today's colors on top, the proposed ROYGBV set below. Details in ideas.md next to this file.</p>
+<h2>Today</h2><div class="row" id="now"></div>
+<h2>Proposed (rainbow order)</h2><div class="row" id="new"></div>
+<div class="dark"><div class="row" id="newd"></div></div>
+<h2>Outside the Suite</h2><div class="row" id="out"></div>
+<script>
+// Each app: name, note, logo [ring, rind, flesh], wordmark gradient stops
+const NOW=[
+ ['Big Saucy','Red',['#e8333f','#ffe0dc','#ff6b6b'],['#ff4d5e','#e8336b','#1fa971']],
+ ['Big Skinny','Orange / yellow',['#ff8a1f','#fff1c2','#ffc533'],['#f2b705','#ff8a1f','#ec3f57']],
+ ['Big Minty','Green',['#00a83a','#dcf8e5','#2fd36b'],['#2fd36b','#00b844','#0ea5a0']],
+ ['Big Tidy Home','Teal',['#0f766e','#d5f5f0','#2cc5b4'],['#14b8a6','#0f766e','#0d9488']],
+ ['Big Nudgy','Violet',['#7b2ff0','#efe4ff','#a66bff'],['#a66bff','#7b2ff0','#ff3d71']],
+ ['Big Healthy','Pink',['#f0378f','#ffe0ef','#ff7ab8'],['#ff7ab8','#f0378f','#ff7a59']],
+ ['Big Juicy Suite','Orange',['#f06a00','#ffe8d1','#ff7a00'],['#ffa53d','#ff7a00','#ff4d4d']],
+];
+const NEW=[
+ ['Big Saucy','R (keep)',['#e8333f','#ffe0dc','#ff6b6b'],['#ff5a5f','#e8333f','#c81e3a']],
+ ['Big Healthy','O (was pink)',['#f2701b','#ffe6d1','#ff9a4d'],['#ffa04d','#f2701b','#e0550c']],
+ ['Big Skinny','Y (all yellow)',['#e0a800','#fff4c2','#ffd43b'],['#ffd43b','#f2b705','#e0a800']],
+ ['Big Minty','G (keep)',['#00a83a','#dcf8e5','#2fd36b'],['#2fd36b','#00b844','#00963a']],
+ ['Big Tidy Home','B (was teal)',['#1f6fe0','#dcebff','#4a9bff'],['#4a9bff','#1f6fe0','#1756c0']],
+ ['Big Nudgy','V (keep)',['#7b2ff0','#efe4ff','#a66bff'],['#a66bff','#7b2ff0','#6420d6']],
+];
+const OUT=[['Big Shiny','Silver (was blue)',['#6b7a8c','#e8edf3','#a3b1c2'],['#a3b1c2','#6b7a8c','#4f5d6e']]];
+// A Big apps style logo: ring, rind, flesh and eight spokes
+function logo(c,size){let s=`<svg viewBox="0 0 32 32" width="${size}" height="${size}"><circle cx="16" cy="16" r="15" fill="${c[0]}"/><circle cx="16" cy="16" r="12.2" fill="${c[1]}"/><circle cx="16" cy="16" r="10.6" fill="${c[2]}"/>`;
+ for(let i=0;i<4;i++){const a=i*Math.PI/4,x=Math.cos(a)*10.6,y=Math.sin(a)*10.6;s+=`<line x1="${16-x}" y1="${16-y}" x2="${16+x}" y2="${16+y}" stroke="${c[1]}" stroke-width="1.4"/>`}
+ return s+`<circle cx="16" cy="16" r="2.2" fill="${c[1]}"/></svg>`}
+// The Suite's wheel: one wedge per app color, in the order given
+function wheel(cols,size){const n=cols.length;let s=`<svg viewBox="0 0 32 32" width="${size}" height="${size}"><circle cx="16" cy="16" r="15" fill="#2a2420"/>`;
+ cols.forEach((c,i)=>{const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2,r=12.5;s+=`<path d="M16 16 L${16+r*Math.cos(a0)} ${16+r*Math.sin(a0)} A${r} ${r} 0 0 1 ${16+r*Math.cos(a1)} ${16+r*Math.sin(a1)} Z" fill="${c}" stroke="#fff" stroke-width=".8"/>`});
+ return s+`<circle cx="16" cy="16" r="2.6" fill="#fff"/></svg>`}
+function card(a){return `<div class="app">${logo(a[2],72)}<b>${a[0]}</b><small>${a[1]}</small><div class="wm" style="background-image:linear-gradient(90deg,${a[3][0]},${a[3][1]} 55%,${a[3][2]})">${a[0]}</div></div>`}
+document.getElementById('now').innerHTML=NOW.map(card).join('');
+const suite=`<div class="app">${wheel(NEW.map(a=>a[2][0]),72)}<b>Big Juicy Suite</b><small>Neutral UI, rainbow wheel</small><div class="wm" style="background-image:linear-gradient(90deg,${NEW.map(a=>a[2][0]).join(',')})">Big Juicy Suite</div></div>`;
+document.getElementById('new').innerHTML=NEW.map(card).join('')+suite;
+document.getElementById('newd').innerHTML=NEW.map(card).join('')+suite;
+document.getElementById('out').innerHTML=OUT.map(card).join('');
+</script>
+</body>
+</html>

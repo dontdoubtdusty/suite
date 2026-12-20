@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big apps colors: round 2 choices</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 'Nunito',system-ui,sans-serif;background:#111014;color:#222026;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:38px 52px 70px;background:#f6f5f3;overflow:auto}
+.slide.on{display:flex}
+h1{font:700 40px/1.1 'Fredoka','Nunito',system-ui,sans-serif;margin:0 0 8px}
+h2{font:700 28px/1.15 'Fredoka','Nunito',system-ui,sans-serif;margin:0 0 6px}
+h3{margin:0 0 6px;font-size:17px}
+.lede{color:#6e6a72;margin:0 0 22px;max-width:900px}
+.ctrls{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px;z-index:9;color:#6e6a72;font-size:14px;pointer-events:none}
+.ctrls button{pointer-events:auto;font:600 15px system-ui;border:1px solid #d9d5d0;background:#fff;border-radius:12px;padding:7px 16px;cursor:pointer}
+.rb{background:linear-gradient(90deg,#e8333f,#f27a12,#e0a800,#00a83a,#1f6fe0,#7b2ff0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm{font:700 17px 'Fredoka','Nunito',system-ui,sans-serif;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.box{background:#fff;border:1px solid #e6e3df;border-radius:18px;padding:16px 18px}
+.grid{display:grid;gap:14px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:#eceaf0;color:#4a464e}
+.tag.rec{background:#222026;color:#fff}
+.mv{font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px}
+.mv.keep{background:#e4f6ea;color:#146c38}.mv.small{background:#e8eefc;color:#1d4ca8}.mv.big{background:#fde8e8;color:#a3202c}
+/* mapping rows */
+.map{display:flex;gap:10px;margin:10px 0 6px}
+.map>div{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
+.map b{font-size:14px}
+.band{height:8px;border-radius:4px;width:100%}
+/* phones */
+.phones{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.ph{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ph>b{font-size:14px;color:#4a464e}.ph>small{color:#6e6a72;max-width:230px;font-size:12px;line-height:1.35}
+.scr{text-align:left;width:230px;height:470px;border-radius:28px;border:7px solid #1d1c20;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);box-shadow:0 24px 48px -28px rgba(0,0,0,.5);font-size:12px}
+.scr.big{width:270px;height:540px}
+.scr .top{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px 9px;border-bottom:1px solid var(--bd);background:var(--card);font:600 14px 'Fredoka','Nunito',system-ui,sans-serif}
+.scr .top .wm{font-size:14px}
+.scr .body{flex:1;overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:7px}
+.ac{background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:9px 10px 8px;background-image:linear-gradient(90deg,var(--pc),var(--pc2));background-size:100% 3px;background-repeat:no-repeat;background-origin:border-box}
+.ac .h{display:flex;align-items:center;gap:5px;font-weight:800;font-size:11px}
+.ac .h em{font-style:normal;color:var(--mu);font-weight:600}
+.ac .big{font:600 14px 'Fredoka','Nunito',system-ui,sans-serif;margin-top:2px}
+.ac .s{color:var(--mu);font-size:10.5px}
+.scr nav{display:flex;border-top:1px solid var(--bd);background:var(--card);padding:5px 4px 8px}
+.scr nav span{flex:1;text-align:center;font-size:10px;font-weight:700;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+.scr nav span i{width:16px;height:16px;border-radius:5px;border:2px solid currentColor}
+.scr nav span.on{color:var(--tx)}
+.scr nav span.on i{border-color:transparent;background:linear-gradient(135deg,#e8333f,#f27a12,#e0a800,#00a83a,#1f6fe0,#7b2ff0)}
+/* tiles layout */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tile{border-radius:14px;padding:10px;background:var(--tint);border:1px solid var(--bd);min-height:96px;display:flex;flex-direction:column;gap:4px}
+.tile .n{font-weight:800;font-size:11px}
+.tile .big{font:600 15px 'Fredoka','Nunito',system-ui,sans-serif;color:var(--tx)}
+/* compact rows */
+.rw{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}
+.rw .t{flex:1;min-width:0}.rw .t b{display:block;font-size:11.5px}.rw .t span{color:var(--mu);font-size:10.5px}
+.ck{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+/* yellow test */
+.yt{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.yt .pane{border-radius:18px;padding:16px;border:1px solid #e6e3df}
+.yt .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.btn{font:800 13px system-ui;padding:8px 14px;border-radius:11px;border:0}
+.chip{font:700 11px system-ui;padding:3px 9px;border-radius:99px}
+.cr{font:700 11px ui-monospace,monospace;padding:1px 6px;border-radius:6px}
+.cr.ok{background:#e4f6ea;color:#146c38}.cr.lg{background:#fff4d6;color:#7a5600}.cr.no{background:#fde8e8;color:#a3202c}
+/* launcher */
+.launch{border-radius:22px;padding:18px 18px 10px;display:grid;grid-template-columns:repeat(8,1fr);gap:12px 6px}
+.launch div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:700;text-align:center}
+.styles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media print{body{overflow:visible;background:#fff}.slide{position:relative;display:flex;page-break-after:always;min-height:100vh}.ctrls{display:none}}
+</style>
+</head>
+<body>
+
+<section class="slide">
+ <h2>1. Moving yellow to Big Nudgy</h2>
+ <p class="lede">You're right that yellow belongs on an app with few small labels. Nudgy holds five reminders and not much else, so it can take yellow. That leaves violet free. Pink-to-violet is a small step for Healthy, so the plan below needs only one big move (Nudgy). Option C is shown for comparison, and the first proposal is shown last for reference.</p>
+ <div class="grid" id="maps"></div>
+</section>
+
+<section class="slide">
+ <h2>2. Yellow on Nudgy: dark on yellow, or a deeper yellow</h2>
+ <p class="lede">The same Nudgy bits drawn both ways. Numbers are contrast ratios: green passes for small text (4.5 or more), amber passes only for large text or icons (3 or more), red fails. Yellow text on white fails at any depth, so text and links use a dark amber whichever way you pick.</p>
+ <div class="yt" id="yellow"></div>
+</section>
+
+<section class="slide">
+ <h2>3. Suite neutrals, light</h2>
+ <p class="lede">Five neutrals, none of them black. The neutral color goes on the logo's ring, the page and the lines. The six card stripes and the wheel carry the rainbow. Note: if the Suite goes steel, it would match Big Shiny, so Shiny would stop standing apart.</p>
+ <div class="phones" id="neuL"></div>
+</section>
+
+<section class="slide">
+ <h2>3. Suite neutrals, dark</h2>
+ <p class="lede">The same five in dark mode. Each stays slightly tinted (cool steel, warm stone, cream), so dark mode isn't pure black either.</p>
+ <div class="phones" id="neuD"></div>
+</section>
+
+<section class="slide">
+ <h2>3. Ways to present the Suite's Home</h2>
+ <p class="lede">Three layouts, all in Warm stone so only the layout changes. Cards are today's Home. Tiles fit all six on one screen. The Today ring turns the logo wheel into the day's progress: a wedge fills in when its app is done.</p>
+ <div class="phones" id="layouts"></div>
+</section>
+
+<section class="slide">
+ <h2>5. Dark on yellow vs deeper yellow, on the Suite and in the app</h2>
+ <p class="lede">The Nudgy card and its Done row on the Suite, and Nudgy's own top of screen, in both treatments. Deeper yellow looks like mustard or ochre; dark on yellow keeps the bright yellow.</p>
+ <div class="phones" id="yphones"></div>
+</section>
+
+<section class="slide">
+ <h2>6. A color for "done" that isn't green</h2>
+ <p class="lede">Green now belongs to Big Minty, so "done" needs a color no app owns. Each phone shows the same Home with three apps done. Since the rainbow uses up red through violet, the free choices are neutrals, teal, pink, or no separate color at all.</p>
+ <div class="phones" id="done"></div>
+</section>
+
+<section class="slide">
+ <h2>2. Big Shiny in stainless steel</h2>
+ <p class="lede">Steel gray with a brushed sheen: cool grays, a light streak across the logo and the top bar, and steel buttons with dark text. This is a first look at the finished feel you described.</p>
+ <div class="phones" id="shiny"></div>
+</section>
+
+<section class="slide">
+ <h2>Inverted logos for work apps</h2>
+ <p class="lede">The idea: a work app uses the same logo with its own colors inverted (light where a home app is dark, dark where it is light), so it stands apart on the phone and still looks like family. Only the logo changes; there is no special background. Each style is shown with Big Shiny and an example second work app (teal, made up), next to the six home apps, on a light and a dark wallpaper.</p>
+ <div class="box" id="invBig" style="display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:14px"></div><div class="styles" id="inv"></div>
+</section>
+
+<section class="slide">
+ <h2>Where we are</h2>
+ <p class="lede">Settled from your answers, and what's still open.</p>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="box"><h3>Settled</h3><ul style="margin:0;padding-left:18px;line-height:1.7">
+   <li>Yellow goes to an app with few small labels: Big Nudgy</li>
+   <li>Big Shiny: steel gray, stainless steel look when done</li>
+   <li>Rainbow order for new installs; a "Rainbow order" button under Settings &gt; Home</li>
+   <li>Dark text on yellow is acceptable (compare with deeper yellow on slides 2 and 5)</li>
+   <li>"Done" gets its own color, not Minty's green</li></ul></div>
+  <div class="box"><h3>Your picks</h3><ul style="margin:0;padding-left:18px;line-height:1.7">
+   <li>Mapping: A (recommended) or C</li>
+   <li>Yellow: dark on yellow or deeper yellow</li>
+   <li>Suite neutral: steel, stone, oat, slate or pearl</li>
+   <li>Home layout: cards, tiles or Today ring</li>
+   <li>Done color: graphite, teal, rose or each app's own</li>
+   <li>Work app logos: same, inverted, inverted with a pale slice, or outline</li></ul></div>
+ </div>
+</section>
+
+<div class="ctrls"><button id="prev">&larr; Back</button><span id="count"></span><button id="next">Next &rarr;</button></div>
+
+<script>
+// ---------- colors ----------
+// logo [ring, rind and spokes, flesh]; g card stripe
+const C={
+ red:{c:['#e8333f','#ffe0dc','#ff6b6b'],g:['#ee2e3b','#ff6b6b'],h:'R'},
+ orange:{c:['#f27a12','#ffe8d1','#ffa24a'],g:['#f27a12','#ffa24a'],h:'O'},
+ yellow:{c:['#e0a800','#fff4c2','#ffd43b'],g:['#f2b705','#ffd43b'],h:'Y'},
+ green:{c:['#00a83a','#dcf8e5','#2fd36b'],g:['#00b844','#2fd36b'],h:'G'},
+ blue:{c:['#1f6fe0','#dcebff','#4a9bff'],g:['#1f6fe0','#4a9bff'],h:'B'},
+ violet:{c:['#7b2ff0','#efe4ff','#a66bff'],g:['#8b3ff0','#a66bff'],h:'V'},
+};
+const HUES=['red','orange','yellow','green','blue','violet'];
+const APPN={cooking:['Big Saucy','Recipes'],diet:['Big Skinny','Health'],reminders:['Big Nudgy','Reminders'],budget:['Big Minty','Finances'],'backroom-cleanup':['Big Tidy','Home'],habits:['Big Healthy','Habits']};
+const MOCK={budget:['$412.50 left','Payday Friday'],cooking:['Tacos tonight','3 on the list'],diet:['1,240 cal left','Weigh-in tomorrow'],reminders:['2 of 5 reminders','Call the dentist'],habits:['3 stretches to go','4 glasses of water'],'backroom-cleanup':['Kitchen: 2 left','5 minutes each']};
+// Mapping A (recommended): app id per hue, and how far each app moves
+const MAPS=[
+ {k:'A',name:'Option A: Nudgy yellow, Healthy violet',rec:1,ids:['cooking','diet','reminders','budget','backroom-cleanup','habits'],mv:['keep','small','big','keep','small','small'],why:'One big move (Nudgy, violet to yellow). Skinny drops its yellow centre to go fully orange, Tidy goes teal to blue, Healthy goes pink to violet (neighbouring colors). Healthy\'s small labels stay on a dark, high-contrast color.'},
+ {k:'C',name:'Option C: Nudgy yellow, Healthy blue, Tidy violet',ids:['cooking','diet','reminders','budget','habits','backroom-cleanup'],mv:['keep','small','big','keep','big','big'],why:'Blue suits Healthy\'s water and calm, but this means three big moves, and violet has nothing to do with cleaning.'},
+ {k:'1st',name:'First proposal (for reference)',ids:['cooking','habits','diet','budget','backroom-cleanup','reminders'],mv:['keep','big','small','keep','small','keep'],why:'Puts yellow on Skinny, which has lots of small labels (your point 1). Kept here only to compare.'},
+];
+const A=Object.fromEntries(MAPS[0].ids.map((id,i)=>[id,C[HUES[i]]]));   // app id -> colors in option A
+const ORDER=MAPS[0].ids;
+const MVT={keep:'keep',small:'small move',big:'big move'};
+
+// ---------- helpers ----------
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const crTag=(a,b)=>{const r=cr(a,b);return `<span class="cr ${r>=4.5?'ok':r>=3?'lg':'no'}">${r.toFixed(1)}</span>`};
+let gid=0;
+// Big apps logo. style: normal | neg (dark slice, bright spokes) | outline | stamp (solid disc, light spokes) | steel
+function logo(c,z,style='normal'){const [o,l,m]=c,id='g'+(gid++);let ring=o,rind=l,flesh=m,sp=l,defs='';
+ if(style=='inv'){ring=l;rind=o;flesh=m;sp=o}            // light and dark swapped, the slice keeps its middle tone
+ else if(style=='invpale'){ring=l;rind=o;flesh=l;sp=o}   // swapped, with a pale slice for the most contrast
+ else if(style=='outline'){rind='#fff';flesh='#fff';sp=o}
+ else if(style=='steel'){defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".45" stop-color="#9aa6b4"/><stop offset=".55" stop-color="#c9d1da"/><stop offset="1" stop-color="#5d6a79"/></linearGradient></defs>`;ring=`url(#${id})`;rind='#eef1f5';flesh='#a3b1c2';sp='#eef1f5'}
+ return `<svg viewBox="0 0 32 32" width="${z}" height="${z}" style="flex:none">${defs}<circle cx="16" cy="16" r="15" fill="${ring}"${style=='stamp'?` stroke="${o}" stroke-width="1"`:''}/><circle cx="16" cy="16" r="12.2" fill="${rind}"/><circle cx="16" cy="16" r="10.6" fill="${flesh}"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="${sp}" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="${sp}"/>${style=='steel'?'<path d="M7 9 L25 23" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>':''}</svg>`}
+// Suite wheel: wedges per color, ring may be a color or 'steel'; fade = list of wedge indexes drawn faded (Today ring)
+function wheel(cols,ring,rind,z,fade=[]){const n=cols.length,r=10.6,id='w'+(gid++);let defs='';
+ if(ring=='steel'){defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef3"/><stop offset=".45" stop-color="#8f9bab"/><stop offset=".55" stop-color="#c2cbd5"/><stop offset="1" stop-color="#56636f"/></linearGradient></defs>`;ring=`url(#${id})`}
+ let s=`<svg viewBox="0 0 32 32" width="${z}" height="${z}" style="flex:none">${defs}<circle cx="16" cy="16" r="15" fill="${ring}"/><circle cx="16" cy="16" r="12.2" fill="${rind}"/>`;
+ cols.forEach((c,i)=>{const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2;s+=`<path d="M16 16L${(16+r*Math.cos(a0)).toFixed(2)} ${(16+r*Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(16+r*Math.cos(a1)).toFixed(2)} ${(16+r*Math.sin(a1)).toFixed(2)}z" fill="${c}"${fade.includes(i)?' fill-opacity=".22"':''}/>`});
+ for(let i=0;i<n;i++){const a=i/n*2*Math.PI-Math.PI/2;s+=`<path d="M16 16L${(16+r*Math.cos(a)).toFixed(2)} ${(16+r*Math.sin(a)).toFixed(2)}" stroke="${rind}" stroke-width="1.5" stroke-linecap="round"/>`}
+ return s+`<circle cx="16" cy="16" r="2.2" fill="${rind}"/></svg>`}
+const RB=HUES.map(h=>C[h].c[0]);
+const rbGrad=`linear-gradient(90deg,${RB.join(',')})`;
+const vars=v=>Object.entries(v).map(([k,x])=>`--${k}:${x}`).join(';');
+const CHECK=(col,bg,z=20)=>`<span class="ck" style="background:${bg};width:${z}px;height:${z}px"><svg viewBox="0 0 24 24" width="${z*.62}" height="${z*.62}"><path d="m6 12.4 3.8 3.8 8-8" fill="none" stroke="${col}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+function phone(t,head,body,cls=''){return `<div class="scr ${cls}" style="${vars(t)}"><div class="top">${head}</div><div class="body">${body}</div><nav><span class="on"><i></i>Home</span><span><i></i>Apps</span><span><i></i>More</span></nav></div>`}
+const card=id=>{const a=A[id];return `<div class="ac" style="--pc:${a.g[0]};--pc2:${a.g[1]}"><div class="h">${logo(a.c,15)}<span>${APPN[id][0]} <em>${APPN[id][1]}</em></span></div><div class="big">${MOCK[id][0]}</div><div class="s">${MOCK[id][1]}</div></div>`};
+const suiteHead=(n,dark)=>`${wheel(RB,n.ring,dark?n.rindD||'#f2f0f4':'#ffffff',22)}<span><span class="wm" style="background-image:${rbGrad}">Big Juicy</span> Suite</span>`;
+
+// ---------- 1. mappings ----------
+document.getElementById('maps').innerHTML=MAPS.map(m=>{
+ const cols=m.k=='A'?ORDER.map(id=>A[id]):m.ids.map((id,i)=>C[HUES[i]]);
+ return `<div class="box"${m.k=='1st'?' style="opacity:.6"':''}><h3>${m.name} ${m.rec?'<span class="tag rec">Recommended</span>':''}</h3>
+ <div class="map">${m.ids.map((id,i)=>`<div><div class="band" style="background:${C[HUES[i]].c[0]}"></div>${logo(C[HUES[i]].c,40)}<b>${APPN[id][0]}</b><span class="mv ${m.mv[i]}">${C[HUES[i]].h} &middot; ${MVT[m.mv[i]]}</span></div>`).join('')}</div>
+ <div style="color:#4a464e;font-size:14px">${m.why}</div></div>`}).join('');
+
+// ---------- 2. yellow ----------
+const Y={
+ dark:{name:'Dark on yellow (your pick)',fill:'#ffd43b',on:'#3a2c00',text:'#7a5a00',chipBg:'#fff4c2',chipTx:'#6b5000',tab:'#7a5a00'},
+ deep:{name:'Deeper yellow',fill:'#a37800',on:'#ffffff',text:'#8a6500',chipBg:'#fff4c2',chipTx:'#8a6500',tab:'#8a6500'},
+};
+function ypane(y,dark){const bg=dark?'#1d1b16':'#ffffff',tx=dark?'#f6f1e2':'#2a2410',lk=dark?'#ffd43b':y.text,tb=dark?'#ffd43b':y.tab;
+ return `<div class="pane" style="background:${bg};color:${tx};border-color:${dark?'#3a3528':'#e6e3df'}"><h3>${y.name}, ${dark?'dark':'light'}</h3>
+ <div class="row"><button class="btn" style="background:${y.fill};color:${y.on}">Add reminder</button>${crTag(y.fill,y.on)}<span style="font-size:12px;opacity:.7">button</span></div>
+ <div class="row"><span class="chip" style="background:${dark?'#3a3218':y.chipBg};color:${dark?'#ffe27a':y.chipTx}">Today, 3 PM</span>${crTag(dark?'#3a3218':y.chipBg,dark?'#ffe27a':y.chipTx)}<span style="font-size:12px;opacity:.7">small label</span></div>
+ <div class="row"><span style="color:${lk};font-weight:700;font-size:13px">Snooze until tomorrow</span>${crTag(bg,lk)}<span style="font-size:12px;opacity:.7">link text</span></div>
+ <div class="row"><span style="color:${tb};font-weight:800;font-size:11px;display:flex;align-items:center;gap:4px"><i style="width:14px;height:14px;border-radius:4px;background:${dark?'#ffd43b':y.fill};display:inline-block"></i>Reminders</span>${crTag(bg,tb)}<span style="font-size:12px;opacity:.7">active tab</span></div>
+ <div class="row">${logo(C.yellow.c,34)}<span class="wm" style="background-image:linear-gradient(90deg,#ffd43b,#f2b705,#e0a800);font-size:22px">Big Nudgy</span>${crTag(bg,'#e0a800')}<span style="font-size:12px;opacity:.7">wordmark (decoration)</span></div></div>`}
+document.getElementById('yellow').innerHTML=ypane(Y.dark,false)+ypane(Y.deep,false)+ypane(Y.dark,true)+ypane(Y.deep,true);
+
+// ---------- 3. neutrals ----------
+const NEU=[
+ {n:'Stainless steel',ring:'steel',L:{bg:'#eceff2',card:'#ffffff',bd:'#d6dbe1',tx:'#1f252d',mu:'#5f6b78'},D:{bg:'#171b20',card:'#222830',bd:'#343c47',tx:'#eef1f4',mu:'#9aa5b1'},note:'Cool and polished. Would match Big Shiny.'},
+ {n:'Warm stone',ring:'#8a7f74',L:{bg:'#f1ede8',card:'#fffdfa',bd:'#e0d8cf',tx:'#2b2622',mu:'#756a60'},D:{bg:'#1d1a17',card:'#282420',bd:'#3b352f',tx:'#f3eee8',mu:'#ab9f93'},note:'Calm and earthy. Keeps some of today\'s warmth.'},
+ {n:'Oat cream',ring:'#b59f7a',L:{bg:'#f8f2e7',card:'#fffcf6',bd:'#eadfcb',tx:'#2e2618',mu:'#7d6d55'},D:{bg:'#1e1a13',card:'#29241b',bd:'#3d3628',tx:'#f6efe2',mu:'#b3a387'},note:'Closest to today\'s cream, without the orange.'},
+ {n:'Slate',ring:'#4a5568',L:{bg:'#e9edf2',card:'#ffffff',bd:'#d3dae3',tx:'#1c2430',mu:'#5a6678'},D:{bg:'#141a22',card:'#1d2530',bd:'#2f3a48',tx:'#eaf0f6',mu:'#98a6b8'},note:'Blue-gray. Crisp, a little office-like.'},
+ {n:'Pearl',ring:'#cfcadb',L:{bg:'#f7f6fa',card:'#ffffff',bd:'#e7e4ee',tx:'#26232e',mu:'#6d6878'},D:{bg:'#19181d',card:'#232229',bd:'#37353f',tx:'#f3f1f7',mu:'#a7a2b2'},note:'Barely there; the rainbow does all the talking.'},
+];
+const homeCards=ORDER.slice(0,5).map(card).join('');
+document.getElementById('neuL').innerHTML=NEU.map(n=>`<div class="ph"><b>${n.n}</b>${phone(n.L,suiteHead(n,false),homeCards)}<small>${n.note}</small></div>`).join('');
+document.getElementById('neuD').innerHTML=NEU.map(n=>`<div class="ph"><b>${n.n}</b>${phone(n.D,suiteHead(n,true),homeCards)}<small>${n.note}</small></div>`).join('');
+
+// ---------- 3b. layouts ----------
+const ST=NEU[1];
+const tiles=`<div class="tiles">${ORDER.map(id=>{const a=A[id];return `<div class="tile" style="--tint:color-mix(in srgb,${a.c[2]} 16%,var(--card))"><div style="display:flex;align-items:center;gap:5px">${logo(a.c,22)}<span class="n">${APPN[id][0].replace('Big ','')}</span></div><div class="big">${MOCK[id][0]}</div><div class="s" style="color:var(--mu);font-size:10.5px">${MOCK[id][1]}</div></div>`}).join('')}</div>`;
+const doneSet=['cooking','budget','backroom-cleanup'];
+const ring=`<div style="display:flex;flex-direction:column;align-items:center;padding:6px 0 4px">${wheel(RB,ST.ring,'#fff',130,ORDER.map((id,i)=>doneSet.includes(id)?-1:i))}<div style="font:600 15px 'Fredoka',system-ui;margin-top:6px">3 of 6 done today</div></div>`
+ +ORDER.map(id=>{const a=A[id],d=doneSet.includes(id);return `<div class="rw">${logo(a.c,20)}<div class="t"><b>${APPN[id][0]}</b><span>${d?'Done for today':MOCK[id][0]}</span></div>${d?CHECK('#fff','#3d4651',18):''}</div>`}).join('');
+document.getElementById('layouts').innerHTML=[
+ ['Cards (today)','One card per app, stacked. Most detail; you scroll to see them all.',homeCards],
+ ['Tiles','A 2 by 3 grid, one number per app. Everything on one screen; the rainbow reads across the grid.',tiles],
+ ['Today ring','The logo wheel at the top fills in as apps get done, with short rows below. The Suite\'s logo becomes the progress bar.',ring],
+].map(l=>`<div class="ph"><b>${l[0]}</b>${phone(ST.L,suiteHead(ST,false),l[2],'big')}<small>${l[1]}</small></div>`).join('');
+
+// ---------- 5. yellow on phones ----------
+const nudgyCard=(y,t)=>`<div class="ac" style="--pc:#f2b705;--pc2:#ffd43b"><div class="h">${logo(C.yellow.c,15)}<span>Big Nudgy <em>Reminders</em></span></div><div class="big">2 of 5 reminders</div><div class="s">Call the dentist</div><div style="margin-top:7px;display:flex;gap:6px;align-items:center"><span class="btn" style="background:${y.fill};color:${y.on};font-size:11px;padding:5px 9px">Open</span><span class="chip" style="background:${y.chipBg};color:${y.chipTx}">Today, 3 PM</span></div></div>`;
+const nudgyApp=y=>`<div style="background:linear-gradient(180deg,#fff7d6,transparent);border-radius:12px;padding:8px">${[['Call the dentist','Today, 3 PM'],['Water the plants','Tomorrow'],['Return library books','Fri']].map(r=>`<div class="rw" style="margin-bottom:6px"><span style="width:16px;height:16px;border-radius:50%;border:2px solid ${y.text}"></span><div class="t"><b>${r[0]}</b><span class="chip" style="background:${y.chipBg};color:${y.chipTx};font-size:10px">${r[1]}</span></div></div>`).join('')}<button class="btn" style="background:${y.fill};color:${y.on};width:100%;margin-top:4px">+ Add reminder</button><div style="color:${y.text};font-weight:700;font-size:11px;text-align:center;margin-top:8px">2 spots left of 5</div></div>`;
+const nudgyHead=`${logo(C.yellow.c,20)}<span class="wm" style="background-image:linear-gradient(90deg,#ffd43b,#e0a800)">Big Nudgy</span>`;
+document.getElementById('yphones').innerHTML=[Y.dark,Y.deep].map(y=>`<div class="ph"><b>${y.name}: in the Suite</b>${phone(ST.L,suiteHead(ST,false),card('cooking')+card('diet')+nudgyCard(y)+card('budget'))}</div><div class="ph"><b>${y.name}: Big Nudgy</b>${phone({bg:'#fffdf5',card:'#ffffff',bd:'#efe6c8',tx:'#2a2410',mu:'#7a6d4a'},nudgyHead,nudgyApp(y))}</div>`).join('');
+
+// ---------- 6. done color ----------
+const DONE=[
+ {n:'Graphite',bg:'#3d4651',ck:'#fff',bgD:'#c9d1da',ckD:'#1d2127',note:'Neutral, always stands apart from the rainbow, and fits the steel feel. Recommended.'},
+ {n:'Teal',bg:'#0d9488',ck:'#fff',bgD:'#2dd4bf',ckD:'#062e2a',note:'Closest to "green means done". Sits between Minty\'s green and Tidy\'s blue, so it could be mistaken for either at a glance.'},
+ {n:'Rose',bg:'#d9406f',ck:'#fff',bgD:'#ff7aa2',ckD:'#3a0d1c',note:'Pink is free now that Healthy leaves it. Warm and cheerful, but it is close to Saucy\'s red.'},
+ {n:'Each app\'s own',own:1,note:'No separate done color: the check wears the app\'s color. Simplest, but "done" then looks different on every card.'},
+];
+const doneHome=(d,dark)=>{const t=dark?ST.D:ST.L;return ORDER.slice(0,5).map(id=>{const a=A[id];if(!doneSet.includes(id))return card(id);const bg=d.own?a.c[0]:dark?d.bgD:d.bg,ck=d.own?(id=='reminders'?'#3a2c00':'#fff'):dark?d.ckD:d.ck;
+ return `<div class="ac" style="--pc:${a.g[0]};--pc2:${a.g[1]};background-color:color-mix(in srgb,${bg} 7%,var(--card))"><div class="h">${logo(a.c,15)}<span>${APPN[id][0]} <em>${APPN[id][1]}</em></span></div><div style="display:flex;align-items:center;gap:8px;margin-top:5px">${CHECK(ck,bg,26)}<span style="font-weight:700">Done for today</span></div></div>`}).join('')};
+document.getElementById('done').innerHTML=DONE.map(d=>`<div class="ph"><b>${d.n}</b>${phone(ST.L,suiteHead(ST,false),doneHome(d,false))}<small>${d.note}</small></div>`).join('');
+
+// ---------- 2b. shiny ----------
+const steelBtn='background:linear-gradient(180deg,#f4f6f9,#c4ccd6 48%,#aeb8c4 52%,#d6dde5);color:#1f252d;border:1px solid #8f9bab';
+const shinyBody=dark=>`<div class="ac" style="--pc:#8f9bab;--pc2:#dfe5ec"><div class="h">${logo([],16,'steel')}<span>Today's rounds</span></div><div class="big">4 of 9 rooms</div><div class="s">Next: Lobby restrooms</div><div style="height:6px;border-radius:3px;background:${dark?'#2c333c':'#e2e7ec'};margin:8px 0 4px"><div style="width:44%;height:100%;border-radius:3px;background:linear-gradient(90deg,#5d6a79,#c9d1da,#8f9bab)"></div></div></div>
+ ${['Break room','Front desk','Conference A'].map((r,i)=>`<div class="rw">${CHECK(i<2?'#fff':'transparent',i<2?'#3d4651':(dark?'#2c333c':'#e2e7ec'),18)}<div class="t"><b>${r}</b><span>${i<2?'Done 9:4'+i+' AM':'Up next'}</span></div></div>`).join('')}
+ <button class="btn" style="${steelBtn};width:100%">Start next room</button>`;
+const shinyHead=`${logo([],22,'steel')}<span class="wm" style="background-image:linear-gradient(90deg,#5d6a79,#a3b1c2 45%,#e9eef3 55%,#6b7a8c)">Big Shiny</span>`;
+const shL={bg:'linear-gradient(180deg,#f1f3f6,#e3e7ec)',card:'#ffffff',bd:'#d3d9e0',tx:'#1f252d',mu:'#5f6b78'},shD={bg:'#16191d',card:'#20252b',bd:'#323942',tx:'#eef1f4',mu:'#9aa5b1'};
+document.getElementById('shiny').innerHTML=`<div class="ph"><b>Light</b>${phone(shL,shinyHead,shinyBody(false),'big')}</div><div class="ph"><b>Dark</b>${phone(shD,shinyHead,shinyBody(true),'big')}</div><div class="ph"><b>Logo, big</b><div class="box" style="padding:30px">${logo([],180,'steel')}</div><small>Brushed ring with a light streak; gray slice. The work-app logo styles on the next slide can be applied on top of this.</small></div>`;
+
+// ---------- inverted ----------
+const WORK=[{n:'Shiny',c:['#6b7a8c','#e8edf3','#a3b1c2']},{n:'Work 2',c:['#0f8a80','#d5f5f0','#2cc5b4']}];
+const STY=[
+ ['normal','Same as home apps','No difference; work apps only stand apart by color.'],
+ ['inv','Inverted (recommended)','Light and dark swapped: a pale rim, with a dark rind and spokes, and the slice keeps its middle tone. Same shape, clearly flipped.'],
+ ['invpale','Inverted, pale slice','Swapped as well, with the slice pale too: dark spokes on light. The strongest flip, and it reads well at small sizes.'],
+ ['outline','Outline','A line drawing in the app\'s color. Quiet and businesslike, but faint on a light wallpaper.'],
+];
+const launch=(st,dark)=>`<div class="launch" style="background:${dark?'#121417':'#e9e6e1'};color:${dark?'#eee':'#333'}">${ORDER.map(id=>`<div>${logo(A[id].c,40)}<span>${APPN[id][0].replace('Big ','')}</span></div>`).join('')}${WORK.map(w=>`<div>${logo(w.c,40,st)}<span>${w.n}</span></div>`).join('')}</div>`;
+document.getElementById('inv').innerHTML=STY.map(s=>`<div class="box"><h3>${s[1]}</h3><div style="color:#4a464e;font-size:14px;margin-bottom:10px">${s[2]}</div>${launch(s[0],false)}<div style="height:8px"></div>${launch(s[0],true)}</div>`).join('');
+
+document.getElementById('invBig').innerHTML=WORK.map(w=>STY.map(s=>`<div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700">${logo(w.c,84,s[0])}<span>${w.n}: ${s[1].replace(' (recommended)','')}</span></div>`).join('')).join('<span style="width:1px;background:#e6e3df"></span>');
+// ---------- slide controls ----------
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j==cur));document.getElementById('count').textContent=(cur+1)+' / '+S.length;history.replaceState(null,'','#'+(cur+1))}
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key=='Home')go(0);else if(e.key=='End')go(S.length-1)});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

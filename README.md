@@ -11,12 +11,13 @@ The Big apps in one place, with a look at each one from Home. It holds [Big Mint
   - **Big Nudgy:** the reminders showing now
   - **Big Healthy:** medication doses taken today, what's next, your habits, and water
   - **Big Tidy Home:** today's five-minute piece, how many pieces are done, doubt boxes due to be donated and the Saturday out run
-- **Done for today** at the foot of each card folds it down to a green check, so Home can reach "All done for today". Big Nudgy counts as done once no reminder is showing (ones coming back on a later day don't count), and Big Tidy Home once today's piece is done. Marks you make yourself have Undo and reset the next day.
+- **Done for today** at the foot of each card folds it down to a graphite check, so Home can reach "All done for today". Big Nudgy counts as done once no reminder is showing (ones coming back on a later day don't count), and Big Tidy Home once today's piece is done. Marks you make yourself have Undo and reset the next day.
 - A dot marks apps that need a look today (reminders waiting, a piece or a dose due, food to use up, a paycheck over budget), and the banner on Home counts them
 - Each time the suite loads, it checks every app's version number and shows a notice at the top of Home and Apps when one has changed since you last dismissed it. The first load only records the current versions.
 - Tap a card, or an app on the Apps tab, to open that app full screen inside the suite. **Suite** at the top (or your phone's Back button) takes you back, and the cards update with anything you changed.
 - Open any app on its own from the Apps tab, for example to install it to your home screen by itself
-- Rearrange Home: hold a card for a moment until it lifts, then drag it to a new spot. You can also choose which apps show on Home and drag to change their order under **Settings > Home**
+- Rearrange Home: hold a card for a moment until it lifts, then drag it to a new spot. You can also choose which apps show on Home and drag to change their order under **Settings > Home**, where **Rainbow order** sorts them Saucy, Skinny, Nudgy, Minty, Healthy, Tidy Home
+- Two Home layouts under **Settings > Home > Layout**: **Cards** (the default) or the **Today ring**, a wheel that fills in a wedge for each app done today, with a short row per app
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
 - Backups of the suite's own settings you can share, download and import
@@ -52,7 +53,7 @@ Once it's installed, it opens full screen with its own icon. The suite itself op
 
 ## Your data
 
-The suite keeps only its own settings (theme, and which apps show on Home) in your browser's `localStorage`. Each app's data stays with that app: the suite reads it to fill in the Home cards, and never changes it. When you open an app inside the suite, it's the real app, saving its own data exactly as it does on its own.
+The suite keeps only its own settings (theme, which apps show on Home and in what order, and the Home layout) in your browser's `localStorage`. Each app's data stays with that app: the suite reads it to fill in the Home cards, and never changes it. When you open an app inside the suite, it's the real app, saving its own data exactly as it does on its own.
 
 Where Home looks for each app's data:
 
