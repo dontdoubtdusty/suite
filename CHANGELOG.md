@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.1 (2026-12-21)
+- A card that needs a look today now says so in words, "Needs a look today", next to its dot, so it no longer relies on color.
+
 ## 0.24.0 (2026-12-21)
 - "Done for today" is now "Checked today": an app counts once you open it from the Suite today, or once something in it changes today. There's no button to tap any more.
 - The Today ring sits in the banner at the top of Home and fills in each app's wedge once it's checked. Tap a wedge to open that app.

@@ -12,7 +12,7 @@ The Big apps in one place, with a look at each one from Home. It holds [Big Mint
   - **Big Healthy:** medication doses taken today, what's next, your habits, and water
   - **Big Tidy Home:** today's five-minute piece, how many pieces are done, doubt boxes due to be donated and the Saturday out run
 - **Checked today**: an app counts as checked once you open it from the Suite today, or once its data changes today (with sync on, that includes using the app on its own). Its card gets a small "Checked" tag, and it all starts fresh the next day.
-- A dot marks apps that need a look today (reminders waiting, a piece or a dose due, food to use up, a paycheck over budget), and the banner on Home counts them
+- A dot and the words "Needs a look today" mark apps that need a look today (reminders waiting, a piece or a dose due, food to use up, a paycheck over budget), and the banner on Home counts them
 - Each time the suite loads, it checks every app's version number and shows a notice at the top of Home and Apps when one has changed since you last dismissed it. The first load only records the current versions.
 - Tap a card, or an app on the Apps tab, to open that app full screen inside the suite. **Suite** at the top (or your phone's Back button) takes you back, and the cards update with anything you changed.
 - Open any app on its own from the Apps tab, for example to install it to your home screen by itself
