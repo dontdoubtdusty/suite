@@ -1,6 +1,6 @@
-// Rainbow check for the Big Juicy Suite 0.23.0+: drives the suite in headless Edge. A v2 save migrates to v3 with the
-// Cards layout and keeps its own app order; a new install lists the apps in rainbow order; Settings > Home > Layout
-// switches Home to the Today ring and back; Rainbow order sorts Home and Undo puts the old order back.
+// Rainbow check for the Big Juicy Suite 0.24.0+: drives the suite in headless Edge. A v2 save migrates and keeps its own
+// app order; a new install lists the apps in rainbow order; Rainbow order sorts Home and Undo puts the old order back.
+// (The Cards / Today ring layout switch it used to test is gone in 0.24.0: check-checked.js covers the ring now.)
 // Run: node suite/claude/check-rainbow.js <suite folder> <empty output folder>
 "use strict";
 const cp = require("child_process"), fs = require("fs"), path = require("path"), http = require("http");
@@ -30,32 +30,22 @@ const srv = http.createServer((q, r) => { if (q.url.startsWith("/blank")) { r.wr
   const tap = async sel => { await ev(`document.querySelector(${JSON.stringify(sel)}).click()`); await sleep(250); };
   const order = () => ev(`S.apps.map(x=>x.id).join(',')`);
 
-  // 1. A new install lists the apps in rainbow order, on the Cards layout
+  // 1. A new install lists the apps in rainbow order, one card each
   await put(null);
   ok((await order()) === RAINBOW, "new install: rainbow order (" + await order() + ")");
-  ok((await ev(`S.set.home`)) === "cards" && (await ev(`document.querySelectorAll('.acard').length`)) === 6, "new install: Cards layout, six cards");
+  ok((await ev(`document.querySelectorAll('.acard').length`)) === 6, "new install: six cards");
 
-  // 2. A v2 save (0.22.0) migrates to v3: Cards layout, its own order kept, done marks kept
+  // 2. A v2 save (0.22.0) migrates to the latest: its own order and hidden app kept
   const mine = ["habits", "budget", "cooking", "diet", "reminders", "backroom-cleanup"];
   const v2 = { v: 2, set: { theme: "light", since: Date.now() }, apps: mine.map((id, i) => ({ id, on: i !== 4 })), done: { d: "", ids: {} } };
   await put(v2);
   const m = await ev(`({v:S.v,home:S.set.home,ord:S.apps.map(x=>x.id).join(','),off:S.apps.filter(x=>!x.on).map(x=>x.id).join(',')})`);
-  ok(m.v === 3 && m.home === "cards" && m.ord === mine.join(",") && m.off === "reminders", "v2 save migrates: Cards, own order and hidden app kept (" + JSON.stringify(m) + ")");
+  ok(m.v === 4 && m.home === undefined && m.ord === mine.join(",") && m.off === "reminders", "v2 save migrates: own order and hidden app kept (" + JSON.stringify(m) + ")");
 
-  // 3. Settings > Home > Layout: Today ring, then back to Cards
+  // 3. Settings > Home has no Layout switch any more
   await tap("button[data-a=gear]");
-  await tap("button[data-a=homeLayout][data-v=ring]");
-  ok((await ev(`S.set.home`)) === "ring", "Today ring button saves the ring layout");
+  ok(!(await ev(`!!document.querySelector('[data-a=homeLayout]')`)), "Settings > Home has no Layout switch");
   await tap("nav button[data-id=home]");
-  const ring = await ev(`({ring:!!document.querySelector('.ring svg'),rows:document.querySelectorAll('.rrow').length,cards:document.querySelectorAll('.acard').length,label:document.querySelector('.ring b')?.textContent})`);
-  ok(ring.ring && ring.rows === 5 && ring.cards === 0 && ring.label === "0 of 5 done today", "Home shows the ring and a row per shown app (" + JSON.stringify(ring) + ")");
-  await tap(".rrow[data-id=habits]");
-  ok((await ev(`!!document.querySelector('iframe')`)), "tapping a ring row opens the app");
-  await go();
-  await tap("button[data-a=gear]");
-  await tap("button[data-a=homeLayout][data-v=cards]");
-  await tap("nav button[data-id=home]");
-  ok((await ev(`document.querySelectorAll('.acard').length`)) === 5 && !(await ev(`!!document.querySelector('.ring')`)), "Cards button brings the cards back");
 
   // 4. Rainbow order sorts Home, keeps which apps are hidden, and Undo puts the old order back
   await tap("button[data-a=gear]");

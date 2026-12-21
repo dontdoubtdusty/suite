@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0 (2026-12-21)
+- "Done for today" is now "Checked today": an app counts once you open it from the Suite today, or once something in it changes today. There's no button to tap any more.
+- The Today ring sits in the banner at the top of Home and fills in each app's wedge once it's checked. Tap a wedge to open that app.
+- App cards keep everything they show and get a small "Checked" tag instead of folding away. The Cards / Today ring setting is gone: Home is always the ring plus the cards.
+
 ## 0.23.1 (2026-12-21)
 - Easier to read: "Done for today" on each app card is in the app's darker color (and plain light text in dark mode), the steel buttons are darker behind their white text, and steel headings and the day chip are lighter in dark mode.
 - When you move around with a keyboard, the box around the button or card you are on is clear in both themes: the same ring in every Big app.
