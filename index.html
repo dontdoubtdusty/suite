@@ -123,6 +123,13 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .acard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .acard.lift{position:relative;z-index:20;transform:scale(1.03);box-shadow:0 18px 40px -12px rgba(0,0,0,.35),0 0 0 2px var(--pc);transition:box-shadow .15s}
 .acard h3{justify-content:flex-start;margin-bottom:8px}
+/* The name is the card's Open button for the keyboard; it looks like the plain heading */
+.aopen{display:flex;align-items:center;flex:1;min-width:0;min-height:48px;margin:-8px 0;padding:0;background:none;border:0;box-shadow:none;color:inherit;font:inherit;text-align:left;border-radius:10px}
+.aopen:active{transform:none}
+/* Do it from the card (Catch Up M7): one-tap buttons under the lines */
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qb{display:inline-flex;align-items:center;gap:6px;min-height:48px;max-width:100%;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--tx);border:1.5px solid color-mix(in srgb,var(--pc) 55%,var(--bd));font:600 14px/1.2 var(--fb,inherit);box-shadow:none}
+.qb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qb small{flex:none;color:var(--mu);font-size:12px;font-weight:600}
 .an{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.an>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an em{font-style:normal;font-weight:500;color:var(--mu)}
 .acard .big{display:block;font:600 24px/1.2 var(--fd);margin:0 0 2px;overflow-wrap:anywhere}
 .acard .lns{margin-top:8px;border-top:1px solid var(--bd);padding-top:6px}
@@ -176,7 +183,7 @@ nav button{font-size:12px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
 .aopen small{white-space:normal}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 16L16.0 5.4A10.6 10.6 0 0 1 25.2 10.7z" fill="#e8333f"/><path d="M16 16L25.2 10.7A10.6 10.6 0 0 1 25.2 21.3z" fill="#f27a12"/><path d="M16 16L25.2 21.3A10.6 10.6 0 0 1 16.0 26.6z" fill="#e0a800"/><path d="M16 16L16.0 26.6A10.6 10.6 0 0 1 6.8 21.3z" fill="#00a83a"/><path d="M16 16L6.8 21.3A10.6 10.6 0 0 1 6.8 10.7z" fill="#1f6fe0"/><path d="M16 16L6.8 10.7A10.6 10.6 0 0 1 16.0 5.4z" fill="#7b2ff0"/><path d="M16 16L16.0 5.4M16 16L25.2 10.7M16 16L25.2 21.3M16 16L16.0 26.6M16 16L6.8 21.3M16 16L6.8 10.7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rbw" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#e8333f"/><stop offset=".2" stop-color="#f27a12"/><stop offset=".4" stop-color="#e0a800"/><stop offset=".6" stop-color="#00a83a"/><stop offset=".8" stop-color="#1f6fe0"/><stop offset="1" stop-color="#7b2ff0"/></linearGradient></defs></svg><span><span class="jz">Big Juicy</span> Suite <span class="ver">v0.24.1</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="vw" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 16L16.0 5.4A10.6 10.6 0 0 1 25.2 10.7z" fill="#e8333f"/><path d="M16 16L25.2 10.7A10.6 10.6 0 0 1 25.2 21.3z" fill="#f27a12"/><path d="M16 16L25.2 21.3A10.6 10.6 0 0 1 16.0 26.6z" fill="#e0a800"/><path d="M16 16L16.0 26.6A10.6 10.6 0 0 1 6.8 21.3z" fill="#00a83a"/><path d="M16 16L6.8 21.3A10.6 10.6 0 0 1 6.8 10.7z" fill="#1f6fe0"/><path d="M16 16L6.8 10.7A10.6 10.6 0 0 1 16.0 5.4z" fill="#7b2ff0"/><path d="M16 16L16.0 5.4M16 16L25.2 10.7M16 16L25.2 21.3M16 16L16.0 26.6M16 16L6.8 21.3M16 16L6.8 10.7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rbw" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#e8333f"/><stop offset=".2" stop-color="#f27a12"/><stop offset=".4" stop-color="#e0a800"/><stop offset=".6" stop-color="#00a83a"/><stop offset=".8" stop-color="#1f6fe0"/><stop offset="1" stop-color="#7b2ff0"/></linearGradient></defs></svg><span><span class="jz">Big Juicy</span> Suite <span class="ver">v0.25.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="vw" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -349,9 +356,10 @@ function habitWeek(h){const t=tdy(),days=Array.isArray(h.days)?h.days:[],since=t
 // Big Skinny's daily target (the same sum the app does): Mifflin-St Jeor resting burn x activity, less 500 cal a day
 // per pound a week when losing, never under 1,200 (women) or 1,500 (men). Age comes from the birth month (born:'YYYY-MM',
 // older data has a plain age); act is the day's own activity level from Today, falling back to the usual one.
+// p.adj: calories added to maintenance when a suggested target from your results was taken in Big Skinny 0.53.0+.
 function dietTarget(p,act){const m=/^(\d{4})-(\d\d)$/.exec(p.born||''),n=new Date(),age=m?n.getFullYear()-+m[1]-(n.getMonth()+1<+m[2]?1:0):num(p.age);
  if(!(age>0&&num(p.ft)>0&&num(p.lbs)>0&&num(p.goal)>0))return 0;const r10=n=>Math.round(n/10)*10;
- const kg=num(p.lbs)*.45359237,cm=(num(p.ft)*12+num(p.inch))*2.54,tdee=(10*kg+6.25*cm-5*age+(p.sex=='m'?5:-161))*num(act||p.act||1.2),fl=p.sex=='m'?1500:1200;
+ const kg=num(p.lbs)*.45359237,cm=(num(p.ft)*12+num(p.inch))*2.54,tdee=(10*kg+6.25*cm-5*age+(p.sex=='m'?5:-161))*num(act||p.act||1.2)+num(p.adj),fl=p.sex=='m'?1500:1200;
  if(num(p.lbs)-num(p.goal)<=.5||tdee<=fl)return r10(tdee);return r10(Math.max(tdee-num(p.pace)*500,fl))}
 // Logs a copied app rule that failed on that app's data, once per page load, so the console shows why a card is blank
 const WARNED=new Set(),warnOnce=(k,e)=>{if(!WARNED.has(k)){WARNED.add(k);console.warn('Suite '+k+' could not read the app data:',e)}};
@@ -363,6 +371,36 @@ function snapOf(a){const x=dataOf(a);if(!x)return {x:null,s:null};try{return {x,
 // The apps you opened in the suite today (yesterday's are dropped the first time they're looked at)
 function chkIds(){if(!S.chk||S.chk.d!=tdy())S.chk={d:tdy(),ids:{}};return S.chk.ids}
 function checkedOf(a){if(chkIds()[a.id])return true;const x=dataOf(a);return !!(x&&x.at&&dOf(x.at)==tdy())}
+
+// ---- Doing it from the card (Catch Up M7) ----
+// Three one-tap jobs on Home: take a Big Healthy dose that is due, add a glass of water, mark a Big Nudgy reminder done.
+// This is the only place the suite writes another app's data, and only when the copy on this device is the one the
+// card shows (never over a newer synced copy). It changes the data the way the app itself does, and stamps the app's
+// sync record the way that app's sync.js does after a save (CloudSync.saved), so the app uploads the change the next
+// time it opens. Healthy and Nudgy reload when their data changes under them (their outsideChange), so a copy left
+// open in the background doesn't write its older data over it.
+const syncHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+':'+s.length};   // same as sync.js
+// fn(d) changes d in place (or returns false for nothing to do). Returns the text from before, for Undo, or null.
+function writeApp(id,fn){const a=appOf(id),x=a&&dataOf(a);if(!x||x.cloud)return null;let t=null;try{t=localStorage.getItem(a.key)}catch(e){}if(t==null)return null;
+ let d;try{d=JSON.parse(t)}catch(e){return null}if(!d||typeof d!='object'||Array.isArray(d))return null;
+ if(fn(d)===false)return null;const out=JSON.stringify(d),mk=a.key+':cloud';
+ try{localStorage.setItem(a.key,out);let M={};try{M=JSON.parse(localStorage.getItem(mk))||{}}catch(e){}
+  if(syncHash(out)!==M.hash){M.hash=syncHash(out);M.at=Math.max(Date.now(),num(M.at)+1);M.dirty=true;localStorage.setItem(mk,JSON.stringify(M))}}
+ catch(e){toast('Couldn’t save that on this device');return null}
+ chkIds()[id]=Date.now();save();window.Feedback&&Feedback.hap('tick');return t}
+// Big Nudgy's repeat rule (the same as the app's nextDue): a weekly one comes back in 7 days, a monthly one on the same day next month
+const addMonth=s=>{const d=new Date(s+'T00:00'),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
+// The buttons on a card: [action, data, label] lists per app. Only for the copy on this device.
+const QUICK={
+ // Doses due by now and not taken (up to 2), and a glass of water when the Water card is on in the app
+ habits(D){const t=tdy(),n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),tk=(D.taken||{})[t]||{},o=[];
+  (D.meds||[]).flatMap(m=>[...new Set((m.times||[]).filter(Boolean))].map(x=>({m,x}))).filter(y=>y.x<=hm&&!tk[y.m.id+'@'+y.x]).sort((a,b)=>a.x<b.x?-1:1).slice(0,2)
+   .forEach(y=>o.push(['qDose',{k:y.m.id+'@'+y.x},'Took '+(y.m.n||'dose'),tm(y.x)]));
+  const sh=(D.set||{}).show;if(!sh||typeof sh!='object'||sh.water)o.push(['qWater',{},'+ Glass of water',num((D.water||{})[t])+' of '+(num((D.set||{}).water)||8)]);return o},
+ // The reminders showing now (up to 3) whose repeat the suite knows
+ reminders(D){const t=tdy();return (D.items||[]).filter(r=>r&&r.id&&r.t&&(!r.due||r.due<=t)&&['','week','month'].includes(r.rep||'')).slice(0,3).map(r=>['qDone',{r:r.id},'Done: '+r.t,''])}};
+function quickRow(a,x){if(!x||x.cloud||!QUICK[a.id])return '';let L=[];try{L=QUICK[a.id](x.d)}catch(e){warnOnce('buttons '+a.id,e)}if(!L.length)return '';
+ return `<div class="qa" role="group" aria-label="${esc(a.s+' '+a.w)}: do it here">${L.map(([act,d,l,sub])=>`<button class="qb" data-a="${act}" data-app="${a.id}"${Object.entries(d).map(([k,v])=>` data-${k}="${esc(v)}"`).join('')}><span>${esc(l)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`).join('')}</div>`}
 
 // =====================================================================
 // 6. SHARED UI PIECES
@@ -407,10 +445,12 @@ const welcome=()=>`<div class="card wide"><h3><span>Welcome to Big Juicy</span><
 // An app's card on Home. A chip in its header shows once the app is checked today; the card keeps all its lines.
 const CHK='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m3.6 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function appCard(a){const {x,s,err}=snapOf(a),ck=checkedOf(a);
- return `<div class="card acard" role="button" tabindex="0" aria-label="Open ${esc(a.s+' '+a.w)}${s&&s.hot?', needs a look today':''}${ck?', checked today':''}" data-a="openApp" data-id="${a.id}" style="--pc:${a.g[0]};--pc2:${a.g[1]}">
- <h3><span class="an">${logo(a)}<span>${esc(a.s)} <em>${esc(a.w)}</em></span></span>${ck?`<span class="cchk">${CHK}Checked</span>`:''}${CHR}</h3>
+ // A tap anywhere on the card opens the app; for the keyboard and screen readers the name is the Open button, so the
+ // card's own buttons (quickRow) stay buttons of their own instead of hiding inside a button
+ return `<div class="card acard" data-a="openApp" data-id="${a.id}" style="--pc:${a.g[0]};--pc2:${a.g[1]}">
+ <h3><button class="aopen" data-a="openApp" data-id="${a.id}" aria-label="Open ${esc(a.s+' '+a.w)}${s&&s.hot?', needs a look today':''}${ck?', checked today':''}"><span class="an">${logo(a)}<span>${esc(a.s)} <em>${esc(a.w)}</em></span></span></button>${ck?`<span class="cchk">${CHK}Checked</span>`:''}${CHR}</h3>
  ${s&&s.hot?'<div class="hotk"><i class="dot"></i>Needs a look today</div>':''}${s?`<b class="big">${esc(s.h)}</b>${s.s?`<div class="mu">${esc(s.s)}</div>`:''}${s.l.length?`<div class="lns">${lines(s.l)}</div>`:''}`:`<p class="mu" style="margin:0">${err?'This card couldn’t read the app’s data, probably after an update. Open it to see what’s new.':'Nothing here yet. Tap to get started.'}</p>`}
- ${x&&x.cloud?`<div class="src">${CLD}<span>From your synced copy${x.at?', '+esc(when(x.at)):''}</span></div>`:''}</div>`}
+ ${quickRow(a,x)}${x&&x.cloud?`<div class="src">${CLD}<span>From your synced copy${x.at?', '+esc(when(x.at)):''}</span></div>`:''}</div>`}
 
 // ---- New app versions ----
 // Every app shows its version in its header (<span class="ver">v0.26</span>). On each load the suite reads that from each
@@ -479,6 +519,20 @@ const ACT={
  tab:d=>goTab(d.id), gear:()=>goTab(T=='more'?'home':'more'),
  dlgBtn:d=>{const f=DLG&&DLG.b[+d.i];closeDlg();f&&f()},
  openApp:d=>openApp(d.id), closeApp,
+ // Do it from the card (see writeApp): each changes the app's data the way the app does, with Undo
+ // Undo reverses only that one change, on the data as it is by then, so anything changed meanwhile (in the app, open
+ // in another window) is kept
+ qDose:d=>{const day=tdy(),med=D=>(D.meds||[]).find(x=>d.k.startsWith(x.id+'@'));let nm='',took=0;
+  const t=writeApp('habits',D=>{if(!D.taken||typeof D.taken!='object')D.taken={};const tk=D.taken[day]=D.taken[day]||{};if(tk[d.k])return false;
+   tk[d.k]=Date.now();const m=med(D);nm=m?m.n:'';if(m&&m.left!=null){const was=num(m.left);m.left=Math.max(0,was-(m.per||1));took=was-m.left}});
+  R();if(t!=null)toast('Logged'+(nm?' '+nm:''),()=>{writeApp('habits',D=>{const tk=(D.taken||{})[day];if(!tk||!tk[d.k])return false;delete tk[d.k];if(!Object.keys(tk).length)delete D.taken[day];
+   const m=med(D);if(m&&m.left!=null&&took)m.left=num(m.left)+took});R()})},
+ qWater:()=>{const day=tdy();let n=0;const t=writeApp('habits',D=>{if(!D.water||typeof D.water!='object')D.water={};n=Math.min(99,num(D.water[day])+1);D.water[day]=n});
+  R();if(t!=null)toast('Water: '+n+(n==1?' glass':' glasses'),()=>{writeApp('habits',D=>{const w=num((D.water||{})[day]);if(!w)return false;if(w>1)D.water[day]=w-1;else delete D.water[day]});R()})},
+ qDone:d=>{let msg='',was=null,at=0;const t=writeApp('reminders',D=>{const I=Array.isArray(D.items)?D.items:[],i=I.findIndex(x=>x&&x.id==d.r);if(i<0)return false;const r=I[i];was={...r};at=i;
+   if(r.rep=='week'||r.rep=='month'){r.due=r.rep=='week'?addDays(tdy(),7):addMonth(tdy());msg=`Done. Back ${r.rep=='week'?'in a week':'in a month'}.`}else{I.splice(i,1);msg='Done: '+r.t}});
+  R();if(t!=null)toast(msg,()=>{writeApp('reminders',D=>{const I=D.items=Array.isArray(D.items)?D.items:[],i=I.findIndex(x=>x&&x.id==was.id);
+   if(i>=0)I[i].due=was.due;else I.splice(Math.min(at,I.length),0,was)});R()})},
  // settings
  share:shareData, export:exportData, pickFile:()=>document.getElementById('bkf').click(),
  importFile:(d,el)=>importFile(el),
@@ -492,7 +546,7 @@ const ACT={
  undo:()=>{const f=UNDO;UNDO=null;clearTimeout(TT);document.getElementById('toast').classList.remove('on');f&&f()},
 };
 // Buttons, plus the app cards on Home (role="button") and the Today ring's wedges
-const tapTarget=e=>e.target.closest('button[data-a],[role="button"][data-a],.rng [data-a]');
+const tapTarget=e=>e.target.closest('button[data-a],[role="button"][data-a],.rng [data-a],.acard[data-a]');
 document.addEventListener('click',e=>{
  if(DLG&&e.target.id=='dlg'){closeDlg();return}
  const b=tapTarget(e);if(b){if(b.closest('summary'))e.preventDefault();ACT[b.dataset.a](b.dataset,b)}});

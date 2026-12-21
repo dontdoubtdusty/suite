@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0 (2026-12-21)
+- Do it right from Home: the Big Healthy card has a **Took** button for each dose that's due and a **+ Glass of water** button, and the Big Nudgy card has a **Done** button for each reminder showing. Each one does exactly what it would in the app (pills count down, a weekly reminder comes back in a week), counts the app as checked today, and has Undo.
+- The buttons only show when the card is reading this phone's own copy. When it shows your synced copy from another device, open the app instead.
+- Tapping a card still opens its app. With a keyboard or screen reader, the app's name on the card is the Open button.
+- When Big Skinny's target comes from your results (its new Suggested target), the Skinny card uses it too.
+
 ## 0.24.1 (2026-12-21)
 - A card that needs a look today now says so in words, "Needs a look today", next to its dot, so it no longer relies on color.
 
