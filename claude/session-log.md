@@ -1,7 +1,7 @@
 # Session log
 
 ## Open reminders
-- None.
+- [S] Phone-test the Connie fixes (board, Needs testing): step 3 done and pushed 2026-12-21.
 
 ## Sessions
 | # | Date | Version | Done | Next |
@@ -15,3 +15,4 @@
 | 7 | 2026-12-21 | 0.23.1 | Connie color fixes, step 2: palette block with the shared focus ring; text token `--pt` (Ink light, Soft dark) for headings, tags, day chip, Done for today (it had a second color rule forcing Main); dark steel fills Ink `#4f5d6e`; own focus rings removed; Done tint 10% to 5%; dark Done text neutral with the hue on its check icon (violet Soft on the steel card is 4.25:1). a11y-check CLEAN; app-check FAIL only on the known local 404 for ../backroom-cleanup/. Not committed. | Owner checks on the phone (board, Needs testing). |
 | 8 | 2026-12-21 | 0.24.0 | Done for today became Checked today (0.24.0): checked = opened in the Suite today or the app's data changed today; manual button, Undo, auto-done rules and the Cards/Today ring setting removed; Today ring merged into the Home banner, wedges open apps; cards keep their lines with a Checked chip. New claude/check-checked.js (12 of 12), check-rainbow.js 8 of 8, a11y-check CLEAN, app-check FAIL only on the known local 404. Committed and pushed (731534c). | Owner checks Checked today on the phone (board, Needs testing); then the board's Up next cards. |
 | 9 | 2026-12-21 | 0.24.0 | Leaders comparison (all five pillars, speed, coding tricks) covered this app; Catch Up App Upgrade Plan card added to its board with its lines. No app code changed. | Owner decides the rest of the plan's lines (root claude/kit/mobile/catch-up-app-upgrade-plan.md); build approved ones heaviest first after the Connie fixes. |
+| 10 | 2026-12-21 | 0.24.1 | Connie step 3 (0.24.1) committed and pushed; cross-app checks pass (bad-shape 48/48, unreadable 7/7, rainbow, checked). | Owner tests the Connie fixes card on the phone (Needs testing); then the Catch Up plan decision rounds |
