@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.1 (2026-12-21)
+- Easier to read: "Done for today" on each app card is in the app's darker color (and plain light text in dark mode), the steel buttons are darker behind their white text, and steel headings and the day chip are lighter in dark mode.
+- When you move around with a keyboard, the box around the button or card you are on is clear in both themes: the same ring in every Big app.
+
 ## 0.23.0 (2026-12-20)
 - New look: the Big apps are a rainbow now, one color each (Saucy red, Skinny orange, Nudgy yellow, Minty green, Healthy blue, Tidy Home violet). The suite is stainless steel and wears all six: a six-color wheel, a rainbow wordmark and a rainbow icon on the tab you are on.
 - New installs list the apps in rainbow order. Settings > Home has a **Rainbow order** button to sort yours the same way (with Undo).

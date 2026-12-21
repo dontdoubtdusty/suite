@@ -16,13 +16,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== Theme ===== */
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--bg:#eceff2;--card:#fff;--fld:#e3e8ed;--tx:#1f252d;--mu:#5f6b78;--ac:#3d4651;--bd:#d6dbe1;--neg:#e8295b;--wn:#f08c00;--st:#4f5d6e;--pc:var(--st);--pc2:var(--st);--brand:#4f5d6e;--gl:8%;--tst:#1f252d;--sh:0 1px 2px rgba(30,40,55,.05),0 10px 24px -14px rgba(30,40,55,.22);--fast:.16s;--fd:'Fredoka','Nunito',system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#171b20;--card:#222830;--fld:#2a313a;--tx:#eef1f4;--mu:#9aa5b1;--ac:#c9d1da;--bd:#343c47;--neg:#ff5c85;--wn:#ffb020;--st:#6b7a8c;--brand:#a3b1c2;--sh:0 10px 24px -16px rgba(0,0,0,.7);--gl:14%;--tst:#343c47}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--bg:#eceff2;--card:#fff;--fld:#e3e8ed;--tx:#1f252d;--mu:#5f6b78;--ac:#3d4651;--bd:#d6dbe1;--neg:#e8295b;--wn:#f08c00;--st:#4f5d6e;--pc:var(--st);--pc2:var(--st);--pt:#4f5d6e;--brand:#4f5d6e;--gl:8%;--tst:#1f252d;--sh:0 1px 2px rgba(30,40,55,.05),0 10px 24px -14px rgba(30,40,55,.22);--fast:.16s;--fd:'Fredoka','Nunito',system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171b20;--card:#222830;--fld:#2a313a;--tx:#eef1f4;--mu:#9aa5b1;--ac:#c9d1da;--bd:#343c47;--neg:#ff5c85;--wn:#ffb020;--st:#4f5d6e;--brand:#a3b1c2;--pt:#a3b1c2;--sh:0 10px 24px -16px rgba(0,0,0,.7);--gl:14%;--tst:#343c47}
 /* Big apps palette block: copied whole from claude/kit/mobile/big-apps-colors.md in the GitHub root */
-:root{--hR:#ca2c37;--hO:#ac570d;--hY:#7a5a00;--hG:#007e2c;--hB:#1d68d3;--hV:#7b2ff0;--sR:#ff6b6b;--sO:#ffa24a;--sY:#ffd43b;--sG:#2fd36b;--sB:#4a9bff;--sV:#a66bff;--dn:#3d4651}
-:root[data-theme="dark"]{--dn:#c9d1da}
-/* App cards: text in the app's color uses its lighter tone in dark mode */
-:root[data-theme="dark"] .acard{--pc:var(--pc2)}
+:root{--hR:#ca2c37;--hO:#ac570d;--hY:#7a5a00;--hG:#007e2c;--hB:#1d68d3;--hV:#7b2ff0;--sR:#ff6b6b;--sO:#ffa24a;--sY:#ffd43b;--sG:#2fd36b;--sB:#4a9bff;--sV:#a66bff;--dn:#3d4651;--fr:#3d4651;--fh:#ffffff;--tR:#ca2c37;--tO:#ac570d;--tY:#7a5a00;--tG:#007e2c;--tB:#1d68d3;--tV:#7b2ff0}
+:root[data-theme="dark"]{--dn:#c9d1da;--fr:#c9d1da;--fh:#171b20;--tR:#ff6b6b;--tO:#ffa24a;--tY:#ffd43b;--tG:#2fd36b;--tB:#4a9bff;--tV:#a66bff}
+:focus-visible{outline:2px solid var(--fr)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--fh)!important}
+/* App cards: text in the app's color (--pt) is its Ink, and its lighter Soft tone in dark mode */
+.acard{--pt:var(--pc)}
+:root[data-theme="dark"] .acard{--pc:var(--pc2);--pt:var(--pc2)}
 :root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--sh)}
 
 /* ===== Base ===== */
@@ -44,10 +46,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 /* ===== Cards & rows ===== */
 .card{border-radius:22px;box-shadow:var(--sh)}
 .card{background:var(--card);border:1px solid var(--bd);padding:16px}
-.view>.card{background-image:linear-gradient(90deg,var(--pc),var(--pc2));background-size:100% 5px;background-repeat:no-repeat;background-origin:border-box;padding-top:19px}.card h2{color:var(--pc)}
+.view>.card{background-image:linear-gradient(90deg,var(--pc),var(--pc2));background-size:100% 5px;background-repeat:no-repeat;background-origin:border-box;padding-top:19px}.card h2{color:var(--pt)}
 .row{display:flex;gap:8px;align-items:center;margin:2px 0;min-height:38px}.row>*{min-width:0}.row>.mu{flex:none}
 .ln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}.ln span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ln b{font-weight:600;white-space:nowrap}
-.tag{flex:none;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,transparent);border-radius:99px;padding:3px 8px;text-transform:uppercase}
+.tag{flex:none;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--pt);background:color-mix(in srgb,var(--pc) 13%,transparent);border-radius:99px;padding:3px 8px;text-transform:uppercase}
 .ln .tag{vertical-align:1px;margin-left:4px}.tag.no{color:var(--mu);background:color-mix(in srgb,var(--mu) 13%,transparent)}
 
 
@@ -55,7 +57,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 /* ===== Inputs & buttons ===== */
 input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],textarea,select{width:100%;padding:9px 10px;border:1px solid transparent;border-radius:12px;background:var(--fld);color:var(--tx);font:inherit;transition:border-color var(--fast),background var(--fast)}
 .row input[type=text],.row input[type=number],.row input[type=date],.row select{padding:7px 8px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:color-mix(in srgb,var(--pc) 60%,transparent);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 18%,transparent)}
+input:focus,select:focus,textarea:focus{border-color:color-mix(in srgb,var(--pc) 60%,transparent);background:var(--card)}
 /* Checkboxes with a little pop when ticked */
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid color-mix(in srgb,var(--mu) 45%,transparent);border-radius:8px;background:var(--card);display:inline-grid;place-content:center;cursor:pointer;transition:background var(--fast),border-color var(--fast)}
 input[type=checkbox]::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--card);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
@@ -103,14 +105,14 @@ nav.drag .hl{transition:none}
 
 /* ===== Greeting & hero ===== */
 .view>.hello{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 4px -2px}
-.hello b{font:600 25px/1.2 var(--fd)}.hello span{flex:none;font-size:13px;font-weight:800;color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,transparent);padding:5px 12px;border-radius:99px}
+.hello b{font:600 25px/1.2 var(--fd)}.hello span{flex:none;font-size:13px;font-weight:800;color:var(--pt);background:color-mix(in srgb,var(--pc) 13%,transparent);padding:5px 12px;border-radius:99px}
 .pcb{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--pc),var(--pc2));color:#fff;border-radius:26px;padding:18px;box-shadow:0 12px 24px -12px color-mix(in srgb,var(--pc) 70%,transparent)}
 .pcb:before,.pcb:after{content:"";position:absolute;border-radius:50%;background:#ffffff1c;pointer-events:none}.pcb:before{left:-50px;bottom:-80px;width:180px;height:180px}.pcb:after{right:-40px;top:-60px;width:140px;height:140px;background:#ffffff14}.pcb>*{position:relative;z-index:1}
 .pcb b{display:block;font:600 34px/1.1 var(--fd)}.pcb span{font-size:13px;opacity:.9}
 
 /* ===== Drag to reorder ===== */
 .dh{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:34px;margin-left:-6px;color:var(--mu);opacity:.45;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.dh:is(:active,.prs){cursor:grabbing}
-.dragging{position:relative;z-index:20;background:var(--card);border-radius:10px;box-shadow:0 10px 24px rgba(16,24,40,.18),0 0 0 1px var(--bd);transition:box-shadow .15s}.dragging .dh{opacity:1;color:var(--pc)}
+.dragging{position:relative;z-index:20;background:var(--card);border-radius:10px;box-shadow:0 10px 24px rgba(16,24,40,.18),0 0 0 1px var(--bd);transition:box-shadow .15s}.dragging .dh{opacity:1;color:var(--pt)}
 body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 
 /* ===== App cards on Home ===== */
@@ -120,7 +122,6 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* Hold a Home card to lift it, then drag it to a new spot. No text selection or iPhone callout menu while holding. */
 .acard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .acard.lift{position:relative;z-index:20;transform:scale(1.03);box-shadow:0 18px 40px -12px rgba(0,0,0,.35),0 0 0 2px var(--pc);transition:box-shadow .15s}
-.acard:focus-visible{outline:none;border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 25%,transparent)}
 .acard h3{justify-content:flex-start;margin-bottom:8px}
 .an{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.an>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an em{font-style:normal;font-weight:500;color:var(--mu)}
 .acard .big{display:block;font:600 24px/1.2 var(--fd);margin:0 0 2px;overflow-wrap:anywhere}
@@ -128,7 +129,8 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 22%,transparent)}
 .chev{flex:none;color:var(--mu)}
 /* Done for today: the button at the foot of each card, and the folded card once it's done */
-.cmp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;background:color-mix(in srgb,var(--pc) 10%,var(--card));color:var(--pc);border:1.5px solid color-mix(in srgb,var(--pc) 35%,transparent);box-shadow:none;border-radius:16px;padding:11px 16px;font-weight:800;color:var(--pk,var(--pc))}
+.cmp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;background:color-mix(in srgb,var(--pc) 5%,var(--card));color:var(--pt);border:1.5px solid color-mix(in srgb,var(--pc) 35%,transparent);box-shadow:none;border-radius:16px;padding:11px 16px;font-weight:800}
+:root[data-theme="dark"] .cmp{color:var(--tx)}:root[data-theme="dark"] .cmp svg{color:var(--pt)}
 .cmp:hover{background:color-mix(in srgb,var(--pc) 16%,var(--card))}.cmp:is(:active,.prs){transform:scale(.95);background:color-mix(in srgb,var(--pc) 24%,var(--card))}
 .acard:has(button:active){transform:none}
 .cdone{background:color-mix(in srgb,var(--ac) 6%,var(--card));border-color:color-mix(in srgb,var(--ac) 30%,var(--bd))}.cdone h3{margin-bottom:6px}
@@ -188,7 +190,7 @@ nav button{font-size:12px}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:4px}
 .glasses button{width:48px;height:48px;display:grid;place-items:center}
 .aopen small{white-space:normal}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 16L16.0 5.4A10.6 10.6 0 0 1 25.2 10.7z" fill="#e8333f"/><path d="M16 16L25.2 10.7A10.6 10.6 0 0 1 25.2 21.3z" fill="#f27a12"/><path d="M16 16L25.2 21.3A10.6 10.6 0 0 1 16.0 26.6z" fill="#e0a800"/><path d="M16 16L16.0 26.6A10.6 10.6 0 0 1 6.8 21.3z" fill="#00a83a"/><path d="M16 16L6.8 21.3A10.6 10.6 0 0 1 6.8 10.7z" fill="#1f6fe0"/><path d="M16 16L6.8 10.7A10.6 10.6 0 0 1 16.0 5.4z" fill="#7b2ff0"/><path d="M16 16L16.0 5.4M16 16L25.2 10.7M16 16L25.2 21.3M16 16L16.0 26.6M16 16L6.8 21.3M16 16L6.8 10.7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rbw" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#e8333f"/><stop offset=".2" stop-color="#f27a12"/><stop offset=".4" stop-color="#e0a800"/><stop offset=".6" stop-color="#00a83a"/><stop offset=".8" stop-color="#1f6fe0"/><stop offset="1" stop-color="#7b2ff0"/></linearGradient></defs></svg><span><span class="jz">Big Juicy</span> Suite <span class="ver">v0.23.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="vw" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 16L16.0 5.4A10.6 10.6 0 0 1 25.2 10.7z" fill="#e8333f"/><path d="M16 16L25.2 10.7A10.6 10.6 0 0 1 25.2 21.3z" fill="#f27a12"/><path d="M16 16L25.2 21.3A10.6 10.6 0 0 1 16.0 26.6z" fill="#e0a800"/><path d="M16 16L16.0 26.6A10.6 10.6 0 0 1 6.8 21.3z" fill="#00a83a"/><path d="M16 16L6.8 21.3A10.6 10.6 0 0 1 6.8 10.7z" fill="#1f6fe0"/><path d="M16 16L6.8 10.7A10.6 10.6 0 0 1 16.0 5.4z" fill="#7b2ff0"/><path d="M16 16L16.0 5.4M16 16L25.2 10.7M16 16L25.2 21.3M16 16L16.0 26.6M16 16L6.8 21.3M16 16L6.8 10.7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rbw" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#e8333f"/><stop offset=".2" stop-color="#f27a12"/><stop offset=".4" stop-color="#e0a800"/><stop offset=".6" stop-color="#00a83a"/><stop offset=".8" stop-color="#1f6fe0"/><stop offset="1" stop-color="#7b2ff0"/></linearGradient></defs></svg><span><span class="jz">Big Juicy</span> Suite <span class="ver">v0.23.1</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="vw" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
@@ -422,7 +424,7 @@ const welcome=()=>`<div class="card wide"><h3><span>Welcome to Big Juicy</span><
 
 // An app's card on Home. Once the app is done for today it folds down to one line with a check.
 function appCard(a){const {x,s,err}=snapOf(a),dn=doneOf(a);
- return `<div class="card acard${dn?' cdone':''}" role="button" tabindex="0" aria-label="Open ${esc(a.s+' '+a.w)}" data-a="openApp" data-id="${a.id}" style="--pc:${a.g[0]};--pc2:${a.g[1]};--pk:${a.c[0]}">
+ return `<div class="card acard${dn?' cdone':''}" role="button" tabindex="0" aria-label="Open ${esc(a.s+' '+a.w)}" data-a="openApp" data-id="${a.id}" style="--pc:${a.g[0]};--pc2:${a.g[1]}">
  <h3><span class="an">${logo(a)}<span>${esc(a.s)} <em>${esc(a.w)}</em></span></span>${s&&s.hot&&!dn?'<i class="dot" title="Needs a look"></i>':''}${CHR}</h3>
  ${dn?doneRow(a,s,dn):`${s?`<b class="big">${esc(s.h)}</b>${s.s?`<div class="mu">${esc(s.s)}</div>`:''}${s.l.length?`<div class="lns">${lines(s.l)}</div>`:''}`:`<p class="mu" style="margin:0">${err?'This card couldn’t read the app’s data, probably after an update. Open it to see what’s new.':'Nothing here yet. Tap to get started.'}</p>`}
  ${x&&x.cloud?`<div class="src">${CLD}<span>From your synced copy${x.at?', '+esc(when(x.at)):''}</span></div>`:''}
