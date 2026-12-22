@@ -21,6 +21,7 @@ The Big apps in one place, with a look at each one from Home. It holds [Big Mint
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
 - Backups of the suite's own settings you can share, download and import
+- **Every app in one file** (Settings): one backup with every Big app's data on this phone, and **Restore all apps** to put it all back. What was there is kept as a spare copy. Big Saucy's photos aren't included
 - Optional sync across devices with an email sign-in, which also lets Home show what each app last synced
 - Keeps Big Nudgy and Big Healthy notifications working on this device: each time the suite opens (at most once an hour) it renews them, tells you when it fixed ones that had stopped, and shows a notice on Home with the fix when it can't
 

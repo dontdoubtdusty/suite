@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.26.0 (2026-12-21)
+- Opens faster on a weak signal: if the internet hasn't answered within 1.5 seconds, the app opens from the copy saved on your phone (it used to wait as long as the signal took). A newer version still shows up the next time it loads.
+- Opens to your last screen at once: the app shows how its start screen looked last time while it loads, then the real one replaces it. On a weak signal Big Minty's screen filled in at 1.6 seconds instead of 3.1.
+- **Every app in one file**: Settings can download one backup holding every Big app's data on this phone, and restore it in one go. What was there before is kept on the phone as a spare copy, and signed-in apps upload the restored data next time they open. Big Saucy's photos are not in it.
+- The Big Healthy card follows its new rules: as-needed meds don't show as doses, and habits on chosen days or a number of times a week count the right way ("1 of 3 this week").
+- The Big Nudgy card's Done button knows the new repeats (daily, every few days, some days).
+
 ## 0.25.0 (2026-12-21)
 - Do it right from Home: the Big Healthy card has a **Took** button for each dose that's due and a **+ Glass of water** button, and the Big Nudgy card has a **Done** button for each reminder showing. Each one does exactly what it would in the app (pills count down, a weekly reminder comes back in a week), counts the app as checked today, and has Undo.
 - The buttons only show when the card is reading this phone's own copy. When it shows your synced copy from another device, open the app instead.

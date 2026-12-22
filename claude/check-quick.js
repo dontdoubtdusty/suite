@@ -47,7 +47,8 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
   await A.go("habits/index.html");
   await ev(`S.meds=[{id:'m1',n:'Vit D',dose:'1',times:['00:00'],left:10,per:1},{id:'m2',n:'Iron',dose:'',times:['23:59']}];S.taken={};S.water={};S.set.show={water:1,coffee:0,candy:0};flush()`);
   await A.go("reminders/index.html");
-  await ev(`S.items=[{id:'a',t:'Call Mom',rep:'',due:''},{id:'b',t:'Trash',rep:'week',due:''},{id:'c',t:'Odd',rep:'day',due:''},{id:'d',t:'Later',rep:'week',due:addDays(tdy(),3)}];save()`);
+  // 'yearly' stands for a repeat the suite doesn't know ('day' became a real one in Big Nudgy 0.19.0)
+  await ev(`S.items=[{id:'a',t:'Call Mom',rep:'',due:''},{id:'b',t:'Trash',rep:'week',due:''},{id:'c',t:'Odd',rep:'yearly',due:''},{id:'d',t:'Later',rep:'week',due:addDays(tdy(),3)}];save()`);
   const oddRep = await ev(`S.items.find(x=>x.id=='c').rep`);
   await ev(`localStorage.setItem('habits-v1:cloud',JSON.stringify({uid:'U1',at:Date.now()+5000,hash:'old',dirty:false,base:1}))`);
   await A.go("suite/index.html"); await ev(`S.set.theme='light';S.set.welcome=0;R()`); await sleep(300);
@@ -57,7 +58,7 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
   let hb = await btns("habits"), rb = await btns("reminders");
   console.log("  healthy:", JSON.stringify(hb), " nudgy:", JSON.stringify(rb));
   ok(hb.length === 2 && /^Took Vit D/.test(hb[0]) && /\+ Glass of water/.test(hb[1]), "Healthy card: the due dose and water, not the 23:59 dose");
-  ok(rb.join("|") === (oddRep === "day" ? "Done: Call Mom|Done: Trash" : "Done: Call Mom|Done: Trash|Done: Odd"), "Nudgy card: Done for the ones showing, none for a repeat the suite doesn't know (stored rep: " + oddRep + ")", rb);
+  ok(rb.join("|") === (oddRep === "yearly" ? "Done: Call Mom|Done: Trash" : "Done: Call Mom|Done: Trash|Done: Odd"), "Nudgy card: Done for the ones showing, none for a repeat the suite doesn't know (stored rep: " + oddRep + ")", rb);
   const sem = await ev(`(()=>{const c=${card("habits")};return {role:c.getAttribute('role'),open:c.querySelector('h3 button.aopen')?.getAttribute('aria-label')||'',qb:[...c.querySelectorAll('.qb')].every(b=>b.tagName=='BUTTON')}})()`);
   ok(!sem.role && /^Open Big Healthy/.test(sem.open) && sem.qb, "the card is not a button itself: its name is the Open button and the others are real buttons", sem);
 

@@ -4,9 +4,10 @@
 // - Saves through Guard.save(), which reports a full disk instead of failing silently.
 // - Keeps the last 50 errors (script errors, failed promises, notes) in localStorage, shown in Settings by Guard.view().
 // - Lists the notifications the service worker showed (the kit's sw.js records them), so a missed one can be noticed.
+// - Saves a snapshot of the start screen (Guard.snap), which index.html shows at once on the next open.
 (function () {
   const LOG = 'guard:log', MAX = 50;
-  let persisted = null, quota = null;
+  let persisted = null, quota = null, snapT = 0;
 
   // Reads the error log, or an empty list
   const read = () => { try { return JSON.parse(localStorage.getItem(LOG)) || [] } catch (e) { return [] } };
@@ -53,6 +54,29 @@
     save(key, text) {
       try { localStorage.setItem(key, text); return true }
       catch (e) { add('save', (e && e.name) + ': could not save ' + key + ' (' + text.length + ' characters)'); return false }
+    },
+    // Start screen snapshot: call after the app draws its start screen. A moment later, if ok() still says the start
+    // screen is showing, it saves the page's theme and the HTML of the elements named in ids under '<key>-snap'. An
+    // inline script in index.html puts it back on the next open before the app's code has loaded, so the app looks open
+    // at once; the app's first draw then replaces it. Only for the same app version. Never synced or backed up.
+    snap(key, ids, ok) {
+      clearTimeout(snapT);
+      snapT = setTimeout(() => {
+        try {
+          if (ok && !ok()) return;
+          const d = document.documentElement, v = document.querySelector('.ver');
+          const o = { v: v ? v.textContent : '', t: d.dataset.theme || '', s: d.getAttribute('style') || '', b: document.body.className, h: {} };
+          ids.forEach(i => { const n = document.getElementById(i); if (n) o.h[i] = n.innerHTML });
+          const text = JSON.stringify(o);
+          if (text.length < 300000) localStorage.setItem(key + '-snap', text); else localStorage.removeItem(key + '-snap');
+        } catch (e) {}
+      }, 600);
+    },
+    // Days since this app was last opened on this device (0 on a first open), and notes this open, under '<key>-seen'.
+    // For a "welcome back" after a long time away; call it on open and when the app comes back into view.
+    away(key) {
+      try { const k = key + '-seen', p = +localStorage.getItem(k) || 0, n = Date.now(); localStorage.setItem(k, String(n)); return p ? (n - p) / 864e5 : 0 }
+      catch (e) { return 0 }
     },
     note: msg => add('note', msg),
     log: read,
