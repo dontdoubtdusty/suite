@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.26.1 (2026-12-21)
+- Behind-the-scenes tidy-up.
+
 ## 0.26.0 (2026-12-21)
 - Opens faster on a weak signal: if the internet hasn't answered within 1.5 seconds, the app opens from the copy saved on your phone (it used to wait as long as the signal took). A newer version still shows up the next time it loads.
 - Opens to your last screen at once: the app shows how its start screen looked last time while it loads, then the real one replaces it. On a weak signal Big Minty's screen filled in at 1.6 seconds instead of 3.1.

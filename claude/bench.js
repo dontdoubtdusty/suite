@@ -1,20 +1,23 @@
 // Bench for the Big apps (checkup speed and start-up parts). Serves the GitHub folder locally, opens each app in
 // headless Edge over the DevTools protocol and reports start-up errors, load times, memory and render times.
-// Run from anywhere:  node "suite/claude/bench.js" [app ...]     (default: all seven)
+// Run from anywhere:  node "suite/claude/bench.js" [app ...]     (default: all eight)
 // Each app is opened RUNS times in a fresh profile: run 1 is cold (no service worker yet), the rest warm.
 // Render time = one call of the app's own R() on its default screen with the app's seed data, repeated RENDERS times.
 const http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
 const ROOT = path.resolve(__dirname, '../..');
-const APPS = process.argv.slice(2).length ? process.argv.slice(2) : ['budget', 'cooking', 'diet', 'reminders', 'cleaning', 'habits', 'suite'];
+const APPS = process.argv.slice(2).length ? process.argv.slice(2) : ['budget', 'cooking', 'diet', 'reminders', 'cleaning', 'habits', 'timecard-balancer', 'suite'];
 const RUNS = 5, RENDERS = 60, PORT = 8765, DBG = 9333;
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.css': 'text/css', '.jpg': 'image/jpeg' };
 
 // Static file server for the GitHub folder (service workers need http, not file://)
+// A file missing here is looked for in the sibling GitHub and Home Projects folders, as on the live site
+// (Big Juicy Suite shows Big Tidy Home, which lives in Home Projects)
+const ROOTS = [ROOT, ...['GitHub', 'Home Projects'].map(d => path.join(ROOT, '..', d)).filter(d => d !== ROOT && fs.existsSync(d))];
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
-  const f = path.join(ROOT, p);
-  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  const f = ROOTS.map(r => path.join(r, p)).find(x => ROOTS.some(r => x.startsWith(r)) && fs.existsSync(x) && !fs.statSync(x).isDirectory());
+  if (!f) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
   fs.createReadStream(f).pipe(res);
 });
