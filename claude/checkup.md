@@ -28,8 +28,8 @@ Speed measured on the PC in headless Edge with the app's seed data, not a phone 
 
 ## Open list
 1. Copied app rules: the Suite now copies more of the apps' rules (Skinny's `dietTarget` and Suggested target, Healthy's doses, as-needed meds and planned days, Nudgy's repeats for the card buttons). `check-quick.js` and `check-small.js` cover them today; recheck whenever one of those apps changes how it counts.
-2. `checkUpdates` fetches each app's index.html with no timeout (offline is checked first; a hung fetch only delays the update notice).
 (Fixed 2026-12-22: bench.js and app-check.js also look in the sibling Home Projects folder (Suite gate PASS, no 404); Big Punchy in bench.js's default list. Tools only, no app version.)
+(Fixed 2026-12-22 in 0.26.2: `checkUpdates` gives up on an app's page after 8 s (AbortSignal.timeout). No automated check; a hung site only ever delayed the update notice.)
 
 ## Log
 | Date | Version | Parts | Fixed | Worst finding |

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.26.2 (2026-12-22)
+- Checking the apps for updates gives up on an app's site after 8 seconds if it doesn't answer, so the update notice for the others isn't held up.
+
 ## 0.26.1 (2026-12-21)
 - Behind-the-scenes tidy-up.
 
