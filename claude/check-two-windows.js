@@ -51,6 +51,8 @@ const SAVE = `(typeof flush=='function'?(save(),flush()):save())`;
   for (const app of APPS) {
     const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'bj2win-'));
     const edge = cp.spawn(EDGE, ['--headless=new', `--remote-debugging-port=${DBG}`, `--user-data-dir=${prof}`, '--no-first-run', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
+    // Deletes the throwaway browser profile however the script ends; retries because Edge holds its files for a moment after it closes
+    process.on("exit", () => { edge.kill(); for (let i = 0; i < 40 && fs.existsSync(prof); i++) { try { fs.rmSync(prof, { recursive: true, force: true }); } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); } } });
     let ver; for (let i = 0; i < 50 && !ver; i++) { await sleep(200); try { ver = await (await fetch(`http://127.0.0.1:${DBG}/json/version`)).json(); } catch (e) { } }
     const cdp = await connect(ver.webSocketDebuggerUrl);
     let why = '';
