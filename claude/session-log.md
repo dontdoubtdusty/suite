@@ -18,3 +18,4 @@
 | 10 | 2026-12-21 | 0.24.1 | Connie step 3 (0.24.1) committed and pushed; cross-app checks pass (bad-shape 48/48, unreadable 7/7, rainbow, checked). | Owner tests the Connie fixes card on the phone (Needs testing); then the Catch Up plan decision rounds |
 | 11 | 2026-12-21 | 0.26.0 | 0.26.0 live: one-file backup of every app, Healthy and Nudgy cards follow the new rules, weak-signal opening, snapshot (Catch Up S1, S2, S24). | Test on the phone (board's Needs testing card); then the next plan or a rest. |
 | 12 | 2026-12-22 | 0.26.2 | Test scripts that start Edge now delete the throwaway browser profile on exit, with retries (leftovers had filled C:). Ran after the change: pass, nothing left behind. Pushed (819e705); no app change. | Nothing from this. |
+| 13 | 2026-12-23 | 0.26.3 | Fonts now ship with the app and are saved for offline use (they came from Google). big-check has no gaps, app-check --gate PASS. | Nothing open from this. |

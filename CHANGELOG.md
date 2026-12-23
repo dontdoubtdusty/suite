@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.26.3 (2026-12-23)
+- The app's fonts now come with it instead of from Google, so it looks the same with no connection.
+
 ## 0.26.2 (2026-12-22)
 - Checking the apps for updates gives up on an app's site after 8 seconds if it doesn't answer, so the update notice for the others isn't held up.
 
