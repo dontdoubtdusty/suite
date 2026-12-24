@@ -1,7 +1,7 @@
 # Session log
 
 ## Open reminders
-- [S] Phone-test Every app in one file, 0.26.0 (board, Needs testing). Its app-check gate fails locally on a 404 for the other apps' pages (checker serves the Suite alone); same on older versions.
+- [S] Test sync on two devices (board, Needs testing). The other phone checks passed (owner, 2026-12-24).
 
 ## Sessions
 | # | Date | Version | Done | Next |
