@@ -64,7 +64,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
   ok(/Restored 4 apps/.test(after.toast), "after the reload: Restored 4 apps: " + after.toast);
   await ev(`T='more';R()`);
   await size(320); await shot("Every app in one file", "all-apps-320"); await size(412);
-  ok(await ev(`/Saucy, Skinny, Nudgy, Minty, Healthy, Tidy Home, Shiny, Punchy, Juicy Suite/.test(document.getElementById('app').textContent)`), "the card names every app");
+  ok(await ev(`/Saucy, Skinny, Nudgy, Minty, Healthy, Tidy Home, Shiny, Punchy, Goldie, Little Jar, Juicy Suite/.test(document.getElementById('app').textContent)`), "the card names every app");
 
   // Big Nudgy's new repeats (S13): the Done button on its card
   const nn = await ev(`(()=>{const t=tdy(),d=x=>Math.round((new Date(x+'T00:00')-new Date(t+'T00:00'))/864e5),w=new Date(t+'T00:00').getDay();return [d(nudgyNext({rep:'day'})),d(nudgyNext({rep:'days',n:5})),d(nudgyNext({rep:'wdays',wd:[(w+2)%7]})),d(nudgyNext({rep:'week'}))]})()`);

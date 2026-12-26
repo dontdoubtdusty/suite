@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.4 (2026-12-26)
+- **Every app in one file** now includes Big Goldie Stocks and Little Jar, both when you download it and when you restore it.
+- A broken backup file no longer replaces the Suite's settings: it is refused and nothing changes.
+
 ## 0.26.3 (2026-12-23)
 - The app's fonts now come with it instead of from Google, so it looks the same with no connection.
 

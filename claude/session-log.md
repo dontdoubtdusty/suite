@@ -19,3 +19,4 @@
 | 11 | 2026-12-21 | 0.26.0 | 0.26.0 live: one-file backup of every app, Healthy and Nudgy cards follow the new rules, weak-signal opening, snapshot (Catch Up S1, S2, S24). | Test on the phone (board's Needs testing card); then the next plan or a rest. |
 | 12 | 2026-12-22 | 0.26.2 | Test scripts that start Edge now delete the throwaway browser profile on exit, with retries (leftovers had filled C:). Ran after the change: pass, nothing left behind. Pushed (819e705); no app change. | Nothing from this. |
 | 13 | 2026-12-23 | 0.26.3 | Fonts now ship with the app and are saved for offline use (they came from Google). big-check has no gaps, app-check --gate PASS. | Nothing open from this. |
+| 14 | 2026-12-26 | 0.26.4 | 0.26.4: one-file backup includes Big Goldie and Little Jar; a broken settings backup is refused. New check-restore.js (18 of 18), gate PASS. | Nothing open from this. |
