@@ -23,7 +23,7 @@ const server = http.createServer((q, r) => {
 
 const EDGE = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(fs.existsSync);
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), "badshape-"));
-const edge = cp.spawn(EDGE, ["--headless=new", "--remote-debugging-port=9343", "--user-data-dir=" + prof, "--no-first-run", "about:blank"]);
+const edge = cp.spawn(EDGE, ["--headless=new", "--disable-features=msWindowTabManagerPublic", "--remote-debugging-port=9343", "--user-data-dir=" + prof, "--no-first-run", "about:blank"]);
 // Deletes the throwaway browser profile however the script ends; retries because Edge holds its files for a moment after it closes
 process.on("exit", () => { edge.kill(); for (let i = 0; i < 40 && fs.existsSync(prof); i++) { try { fs.rmSync(prof, { recursive: true, force: true }); } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); } } });
 
